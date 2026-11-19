@@ -10,6 +10,9 @@ public class LevelGenerator : MonoBehaviour
     public float spawnAhead = 45f;
     public float despawnBehind = 25f;
 
+    [Range(0, 1)]
+    public float gapChanceAfterFloor = 1f;
+
     List<LevelChunk> active = new();
     List<LevelChunk> candidates = new();
     ChunkType nextType = ChunkType.Floor;
@@ -54,7 +57,15 @@ public class LevelGenerator : MonoBehaviour
         {
             prefab = PickFloor();
             lastHole = prefab.holeSide;
-            nextType = ChunkType.Gap;
+
+            if (Random.Range(0, 1) < gapChanceAfterFloor)
+            {
+                nextType = ChunkType.Gap;
+            }
+            else
+            {
+                nextType = ChunkType.Floor;
+            }
         }
         else
         {
