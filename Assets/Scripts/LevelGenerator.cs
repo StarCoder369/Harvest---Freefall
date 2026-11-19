@@ -13,6 +13,9 @@ public class LevelGenerator : MonoBehaviour
     [Range(0, 1)]
     public float gapChanceAfterFloor = 1f;
 
+    [Range(0, 1)]
+    public float floorChanceAfterGap = 1f;
+
     List<LevelChunk> active = new();
     List<LevelChunk> candidates = new();
     ChunkType nextType = ChunkType.Floor;
@@ -71,7 +74,14 @@ public class LevelGenerator : MonoBehaviour
         {
             prefab = PickGap();
             lastGap = prefab;
-            nextType = ChunkType.Floor;
+            if (Random.Range(0, 1) < floorChanceAfterGap)
+            {
+                nextType = ChunkType.Floor;
+            }
+            else
+            {
+                nextType = ChunkType.Gap;
+            }
         }
 
         LevelChunk chunk = Instantiate(prefab, new Vector3(0f, nextTopY, 0f), Quaternion.identity, transform);
