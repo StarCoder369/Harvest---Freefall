@@ -47,7 +47,7 @@ public class LevelGenerator : MonoBehaviour
     {
         while (active.Count > 0 && active[0].bottomAnchor.position.y > player.position.y + despawnBehind)
         {
-            Destroy(active[0].gameObject);
+            PoolManager.Instance.Despawn(active[0].gameObject);
             active.RemoveAt(0);
         }
     }
@@ -84,7 +84,8 @@ public class LevelGenerator : MonoBehaviour
             }
         }
 
-        LevelChunk chunk = Instantiate(prefab, new Vector3(0f, nextTopY, 0f), Quaternion.identity, transform);
+        GameObject obj = PoolManager.Instance.Spawn(prefab.gameObject, new Vector3(0f, nextTopY, 0f), Quaternion.identity);
+        LevelChunk chunk = obj.GetComponent<LevelChunk>();
 
         float shift = nextTopY - chunk.topAnchor.position.y;
         chunk.transform.position += Vector3.up * shift;

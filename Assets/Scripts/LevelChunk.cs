@@ -27,4 +27,14 @@ public class LevelChunk : MonoBehaviour
             return topAnchor.position.y - bottomAnchor.position.y;
         }
     }
+
+    public void OnSpawned()
+    {
+        Stompable[] targets = GetComponentsInChildren<Stompable>(true);
+
+        for (int i = 0; i < targets.Length; i++)
+        {
+            targets[i].Revive();
+        }
+    }
 }

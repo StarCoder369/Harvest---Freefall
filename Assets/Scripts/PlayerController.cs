@@ -3,32 +3,36 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public InputActionReference move;
-    public InputActionReference jump;
+    public InputActionReference moveInputRef;
+    public InputActionReference jumpInputRef;
 
     public Rigidbody2D rb;
     public Transform visual;
     public Transform feetPoint;
-    public Vector2 groundCheckSize = new Vector2(0.7f, 0.1f);
-    public LayerMask groundLayer;
+    public Vector2 gndCheckSize = new(0.7f, 0.1f);
+    public LayerMask gndLayer;
     public LayerMask gapLayer;
 
     public float runSpeed = 11f;
-    public float groundAcceleration = 90f;
-    public float groundDeceleration = 70f;
+    public float gndAcceleration = 90f;
+    public float gndDeceleration = 70f;
     public float airAcceleration = 60f;
     public float airDeceleration = 25f;
 
     public float jumpVelocity = 17f;
     public float gravityUp = 4f;
     public float gravityDown = 6f;
-    public float jumpCutMultiplier = 2f;
+    public float jumpCutMult = 2f;
     public float coyoteTime = 0.1f;
     public float jumpBufferTime = 0.12f;
     public float maxFallSpeed = 24f;
 
     public float gapFallSpeed = 16f;
     public float gapFallAcceleration = 50f;
+
+    public int stompDmg = 1;
+    public float stompBounceVel = 16f;
+    public float stompMinFallSpeed = 2f;
 
     public bool grounded;
     public bool inGap;
@@ -38,26 +42,27 @@ public class PlayerController : MonoBehaviour
     bool isJumping;
     float jumpBufferTimer;
     float coyoteTimer;
+    float preStepVelocityY;
     float facing = 1f;
 
     void OnEnable()
     {
-        move.action.Enable();
-        jump.action.Enable();
+        moveInputRef.action.Enable();
+        jumpInputRef.action.Enable();
     }
 
     void OnDisable()
     {
-        move.action.Disable();
-        jump.action.Disable();
+        moveInputRef.action.Disable();
+        jumpInputRef.action.Disable();
     }
 
     void Update()
     {
-        moveInput = move.action.ReadValue<Vector2>().x;
-        jumpHeld = jump.action.IsPressed();
+        moveInput = moveInputRef.action.ReadValue<Vector2>().x;
+        jumpHeld = jumpInputRef.action.IsPressed();
 
-        if (jump.action.WasPressedThisFrame())
+        if (jumpInputRef.action.WasPressedThisFrame())
         {
             jumpBufferTimer = jumpBufferTime;
         }
@@ -82,10 +87,10 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector2 velocity = rb.linearVelocity;
+        Vector2 vel = rb.linearVelocity;
 
         inGap = Physics2D.OverlapPoint(rb.position, gapLayer) != null;
-        grounded = velocity.y <= 0.01f && Physics2D.OverlapBox(feetPoint.position, groundCheckSize, 0f, groundLayer) != null;
+        grounded = vel.y <= 0.01f && Physics2D.OverlapBox(feetPoint.position, gndCheckSize, 0f, gndLayer) != null;
 
         if (grounded)
         {
@@ -102,18 +107,18 @@ public class PlayerController : MonoBehaviour
 
         if (Mathf.Abs(moveInput) > 0.01f)
         {
-            accel = grounded ? groundAcceleration : airAcceleration;
+            accel = grounded ? gndAcceleration : airAcceleration;
         }
         else
         {
-            accel = grounded ? groundDeceleration : airDeceleration;
+            accel = grounded ? gndDeceleration : airDeceleration;
         }
 
-        velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, accel * Time.fixedDeltaTime);
+        vel.x = Mathf.MoveTowards(vel.x, targetSpeed, accel * Time.fixedDeltaTime);
 
         if (jumpBufferTimer > 0f && coyoteTimer > 0f)
         {
-            velocity.y = jumpVelocity;
+            vel.y = jumpVelocity;
             isJumping = true;
             jumpBufferTimer = 0f;
             coyoteTimer = 0f;
@@ -122,15 +127,15 @@ public class PlayerController : MonoBehaviour
         if (inGap)
         {
             rb.gravityScale = 0f;
-            velocity.y = Mathf.MoveTowards(velocity.y, -gapFallSpeed, gapFallAcceleration * Time.fixedDeltaTime);
+            vel.y = Mathf.MoveTowards(vel.y, -gapFallSpeed, gapFallAcceleration * Time.fixedDeltaTime);
         }
         else
         {
-            if (velocity.y > 0f)
+            if (vel.y > 0f)
             {
                 if (isJumping && !jumpHeld)
                 {
-                    rb.gravityScale = gravityUp * jumpCutMultiplier;
+                    rb.gravityScale = gravityUp * jumpCutMult;
                 }
                 else
                 {
@@ -143,9 +148,46 @@ public class PlayerController : MonoBehaviour
                 rb.gravityScale = gravityDown;
             }
 
-            velocity.y = Mathf.Max(velocity.y, -maxFallSpeed);
+            vel.y = Mathf.Max(vel.y, -maxFallSpeed);
         }
 
+        rb.linearVelocity = vel;
+        preStepVelocityY = vel.y;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Stompable target = collision.collider.GetComponentInParent<Stompable>();
+
+        if (target == null)
+        {
+            return;
+        }
+
+        if (preStepVelocityY > -stompMinFallSpeed)
+        {
+            return;
+        }
+
+        ContactPoint2D contact = collision.GetContact(0);
+
+        if (contact.normal.y < 0.5f)
+        {
+            return;
+        }
+
+        Stomp(target);
+    }
+
+    void Stomp(Stompable target)
+    {
+        Vector2 velocity = rb.linearVelocity;
+        velocity.y = stompBounceVel;
         rb.linearVelocity = velocity;
+
+        isJumping = false;
+        coyoteTimer = 0f;
+
+        target.TakeStomp(stompDmg);
     }
 }
