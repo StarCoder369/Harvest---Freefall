@@ -1,9 +1,13 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class FeelTester : MonoBehaviour
 {
     public float slowScale = 0.25f;
+
+    public float hitstopTime = 0.08f;
+    public float shakeForce = 1f;
 
     bool paused;
 
@@ -30,6 +34,16 @@ public class FeelTester : MonoBehaviour
         {
             paused = !paused;
             TimeManager.Instance.SetPaused(paused);
+        }
+
+        if (keyboard.gKey.wasPressedThisFrame)
+        {
+            TimeManager.Instance.Hitstop(hitstopTime);
+        }
+
+        if (keyboard.hKey.wasPressedThisFrame)
+        {
+            ScreenShake.Instance.Shake(shakeForce);
         }
     }
 }

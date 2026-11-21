@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public enum ChunkType
@@ -13,7 +14,7 @@ public enum HoleSide
     Right
 }
 
-public class LevelChunk : MonoBehaviour
+public class LevelChunk : MonoBehaviour, IPoolable
 {
     public ChunkType type;
     public HoleSide holeSide;

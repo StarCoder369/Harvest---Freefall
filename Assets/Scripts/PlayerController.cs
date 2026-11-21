@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -33,6 +34,9 @@ public class PlayerController : MonoBehaviour
     public int stompDmg = 1;
     public float stompBounceVel = 16f;
     public float stompMinFallSpeed = 2f;
+
+    public float stompHitstop = 0.05f;
+    public float stompShake = 0.6f;
 
     public bool grounded;
     public bool inGap;
@@ -90,7 +94,14 @@ public class PlayerController : MonoBehaviour
         Vector2 vel = rb.linearVelocity;
 
         inGap = Physics2D.OverlapPoint(rb.position, gapLayer) != null;
-        grounded = vel.y <= 0.01f && Physics2D.OverlapBox(feetPoint.position, gndCheckSize, 0f, gndLayer) != null;
+
+        grounded = vel.y <= 0.01f &&
+            Physics2D.OverlapBox(
+                feetPoint.position,
+                gndCheckSize,
+                0f,
+                gndLayer
+            ) != null;
 
         if (grounded)
         {
@@ -114,7 +125,11 @@ public class PlayerController : MonoBehaviour
             accel = grounded ? gndDeceleration : airDeceleration;
         }
 
-        vel.x = Mathf.MoveTowards(vel.x, targetSpeed, accel * Time.fixedDeltaTime);
+        vel.x = Mathf.MoveTowards(
+            vel.x,
+            targetSpeed,
+            accel * Time.fixedDeltaTime
+        );
 
         if (jumpBufferTimer > 0f && coyoteTimer > 0f)
         {
@@ -127,7 +142,12 @@ public class PlayerController : MonoBehaviour
         if (inGap)
         {
             rb.gravityScale = 0f;
-            vel.y = Mathf.MoveTowards(vel.y, -gapFallSpeed, gapFallAcceleration * Time.fixedDeltaTime);
+
+            vel.y = Mathf.MoveTowards(
+                vel.y,
+                -gapFallSpeed,
+                gapFallAcceleration * Time.fixedDeltaTime
+            );
         }
         else
         {
@@ -157,7 +177,8 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Stompable target = collision.collider.GetComponentInParent<Stompable>();
+        Stompable target =
+            collision.collider.GetComponentInParent<Stompable>();
 
         if (target == null)
         {
@@ -189,5 +210,8 @@ public class PlayerController : MonoBehaviour
         coyoteTimer = 0f;
 
         target.TakeStomp(stompDmg);
+
+        TimeManager.Instance.Hitstop(stompHitstop);
+        ScreenShake.Instance.Shake(stompShake);
     }
 }

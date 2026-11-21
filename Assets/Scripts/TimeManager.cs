@@ -31,16 +31,7 @@ public class TimeManager : MonoBehaviour
     {
         float dt = Time.unscaledDeltaTime;
 
-        float ramp;
-        if (slowTarget < slowCurrent)
-        {
-            ramp = slowRampIn;
-        }
-        else
-        {
-            ramp = slowRampOut;
-        }
-
+        float ramp = slowTarget < slowCurrent ? slowRampIn : slowRampOut;
         slowCurrent = Mathf.MoveTowards(slowCurrent, slowTarget, dt / ramp);
 
         if (hitstopTimer > 0f)

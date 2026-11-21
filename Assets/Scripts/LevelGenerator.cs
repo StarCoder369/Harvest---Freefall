@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,8 +17,8 @@ public class LevelGenerator : MonoBehaviour
     [Range(0, 1)]
     public float floorChanceAfterGap = 1f;
 
-    List<LevelChunk> active = new();
-    List<LevelChunk> candidates = new();
+    List<LevelChunk> active = new List<LevelChunk>();
+    List<LevelChunk> candidates = new List<LevelChunk>();
     ChunkType nextType = ChunkType.Floor;
     HoleSide lastHole = HoleSide.Left;
     LevelChunk lastGap;
@@ -45,7 +46,8 @@ public class LevelGenerator : MonoBehaviour
 
     void Cleanup()
     {
-        while (active.Count > 0 && active[0].bottomAnchor.position.y > player.position.y + despawnBehind)
+        while (active.Count > 0 &&
+               active[0].bottomAnchor.position.y > player.position.y + despawnBehind)
         {
             PoolManager.Instance.Despawn(active[0].gameObject);
             active.RemoveAt(0);
@@ -61,7 +63,7 @@ public class LevelGenerator : MonoBehaviour
             prefab = PickFloor();
             lastHole = prefab.holeSide;
 
-            if (Random.Range(0, 1) < gapChanceAfterFloor)
+            if (Random.Range(0f, 1f) < gapChanceAfterFloor)
             {
                 nextType = ChunkType.Gap;
             }
@@ -74,7 +76,8 @@ public class LevelGenerator : MonoBehaviour
         {
             prefab = PickGap();
             lastGap = prefab;
-            if (Random.Range(0, 1) < floorChanceAfterGap)
+
+            if (Random.Range(0f, 1f) < floorChanceAfterGap)
             {
                 nextType = ChunkType.Floor;
             }
@@ -84,7 +87,12 @@ public class LevelGenerator : MonoBehaviour
             }
         }
 
-        GameObject obj = PoolManager.Instance.Spawn(prefab.gameObject, new Vector3(0f, nextTopY, 0f), Quaternion.identity);
+        GameObject obj = PoolManager.Instance.Spawn(
+            prefab.gameObject,
+            new Vector3(0f, nextTopY, 0f),
+            Quaternion.identity
+        );
+
         LevelChunk chunk = obj.GetComponent<LevelChunk>();
 
         float shift = nextTopY - chunk.topAnchor.position.y;
