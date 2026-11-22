@@ -58,6 +58,7 @@ public class PlayerCombat : MonoBehaviour
 
     public float rageThreshold = 0.22f;
     public float rageSpeed = 20f;
+    public float rageAirControl = 0.2f;
     public float rageMaxTime = 1.6f;
     public float rageTickTime = 0.07f;
     public float rageTickDmg = 1.2f;
@@ -683,6 +684,7 @@ public class PlayerCombat : MonoBehaviour
         rageTimer = 0f;
         rageTick = 0f;
         pc.forcedFallSpeed = rageSpeed;
+        pc.moveMult = rageAirControl;
         SetEnemyCollision(false);
         GameFeel.Impact(0.03f, rageTickShake);
     }
