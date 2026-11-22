@@ -1,0 +1,284 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b687869d304814823b2c29e0b858b4c4, type: 3}
+  m_Name: Sword
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Sword
+  slot: 0
+  fxColor: {r: 0.7, g: 0.9, b: 1, a: 0.45}
+  holdThreshold: 0.18
+  comboResetTime: 0.5
+  groundCombo:
+  - attackName: Slash
+    kind: 0
+    aimed: 0
+    damage: 2
+    windup: 0.05
+    active: 0.09
+    recovery: 0.14
+    chainTime: 0.17
+    hitSize: {x: 2.1, y: 1.5}
+    hitOffset: 1.1
+    knockback: 6
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.35
+    lunge: 4
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  - attackName: Slash 2
+    kind: 0
+    aimed: 0
+    damage: 2
+    windup: 0.04
+    active: 0.09
+    recovery: 0.14
+    chainTime: 0.16
+    hitSize: {x: 2.1, y: 1.5}
+    hitOffset: 1.1
+    knockback: 7
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.35
+    lunge: 4
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  - attackName: Stab
+    kind: 0
+    aimed: 0
+    damage: 3.5
+    windup: 0.09
+    active: 0.07
+    recovery: 0.25
+    chainTime: 0.33
+    hitSize: {x: 3, y: 0.7}
+    hitOffset: 1.8
+    knockback: 13
+    knockUp: 2
+    stun: 0.35
+    hitstop: 0.08
+    shake: 0.55
+    lunge: 11
+    recoil: 0
+    pogo: 0
+    moveMult: 0.3
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  airCombo:
+  - attackName: Air Slash
+    kind: 0
+    aimed: 1
+    damage: 2
+    windup: 0.04
+    active: 0.1
+    recovery: 0.16
+    chainTime: 0.17
+    hitSize: {x: 2.3, y: 1.6}
+    hitOffset: 1.2
+    knockback: 6
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.35
+    lunge: 3
+    recoil: 0
+    pogo: 15
+    moveMult: 0.5
+    fallMult: 0.2
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  - attackName: Air Slash 2
+    kind: 0
+    aimed: 1
+    damage: 2.2
+    windup: 0.04
+    active: 0.1
+    recovery: 0.16
+    chainTime: 0.17
+    hitSize: {x: 2.3, y: 1.6}
+    hitOffset: 1.2
+    knockback: 7
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.4
+    lunge: 3
+    recoil: 0
+    pogo: 15
+    moveMult: 0.5
+    fallMult: 0.2
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasGroundHold: 0
+  groundHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasAirHold: 1
+  airHold:
+    attackName: Sword Wave
+    kind: 1
+    aimed: 1
+    damage: 3
+    windup: 0.05
+    active: 0.06
+    recovery: 0.2
+    chainTime: 0.22
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 7
+    knockUp: 1
+    stun: 0.25
+    hitstop: 0.05
+    shake: 0.4
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.3
+    fallMult: 0.1
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.4, y: 1.8}
+    projectileColor: {r: 0.6, g: 0.9, b: 1, a: 0.9}
+    projectileSpeed: 22
+    projectileLife: 0.3
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 99
+    bounces: 0
+    muzzleDistance: 1.2
+    chargeTime: 0.6
+    slowScale: 0.35
+    slowMaxTime: 1
+    chargeDamageMult: 2.2
+    chargeRangeMult: 2.6
+    chargeKnockMult: 1.6

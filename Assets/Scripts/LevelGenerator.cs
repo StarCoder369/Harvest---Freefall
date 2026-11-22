@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,11 +16,18 @@ public class LevelGenerator : MonoBehaviour
     [Range(0, 1)]
     public float floorChanceAfterGap = 1f;
 
+    public float shaftHalfWidth = 12f;
+    public float minHoleWidth = 5f;
+    public float maxHoleWidth = 9f;
+    public float minHoleShift = 8f;
+    public float firstHoleX = 8f;
+
     List<LevelChunk> active = new List<LevelChunk>();
-    List<LevelChunk> candidates = new List<LevelChunk>();
     ChunkType nextType = ChunkType.Floor;
-    HoleSide lastHole = HoleSide.Left;
+    LevelChunk lastFloor;
     LevelChunk lastGap;
+    float lastHoleX;
+    bool firstFloor = true;
     float nextTopY;
 
     void Start()
@@ -57,11 +63,12 @@ public class LevelGenerator : MonoBehaviour
     void SpawnNext()
     {
         LevelChunk prefab;
+        bool isFloor = nextType == ChunkType.Floor;
 
-        if (nextType == ChunkType.Floor)
+        if (isFloor)
         {
-            prefab = PickFloor();
-            lastHole = prefab.holeSide;
+            prefab = Pick(floorChunks, lastFloor);
+            lastFloor = prefab;
 
             if (Random.Range(0f, 1f) < gapChanceAfterFloor)
             {
@@ -74,7 +81,7 @@ public class LevelGenerator : MonoBehaviour
         }
         else
         {
-            prefab = PickGap();
+            prefab = Pick(gapChunks, lastGap);
             lastGap = prefab;
 
             if (Random.Range(0f, 1f) < floorChanceAfterGap)
@@ -87,53 +94,71 @@ public class LevelGenerator : MonoBehaviour
             }
         }
 
+        float anchorOffset = prefab.topAnchor.position.y - prefab.transform.position.y;
+
         GameObject obj = PoolManager.Instance.Spawn(
             prefab.gameObject,
-            new Vector3(0f, nextTopY, 0f),
+            new Vector3(0f, nextTopY - anchorOffset, 0f),
             Quaternion.identity
         );
 
         LevelChunk chunk = obj.GetComponent<LevelChunk>();
 
-        float shift = nextTopY - chunk.topAnchor.position.y;
-        chunk.transform.position += Vector3.up * shift;
+        if (isFloor)
+        {
+            ScatterHole(chunk);
+        }
 
         active.Add(chunk);
         nextTopY -= Mathf.Max(chunk.Height, 1f);
     }
 
-    LevelChunk PickFloor()
+    void ScatterHole(LevelChunk chunk)
     {
-        candidates.Clear();
+        float width = Random.Range(minHoleWidth, maxHoleWidth);
+        float minX = -shaftHalfWidth + width * 0.5f;
+        float maxX = shaftHalfWidth - width * 0.5f;
+        float x;
 
-        for (int i = 0; i < floorChunks.Length; i++)
+        if (firstFloor)
         {
-            if (floorChunks[i].holeSide != lastHole)
+            x = Mathf.Clamp(firstHoleX, minX, maxX);
+            firstFloor = false;
+        }
+        else
+        {
+            x = Random.Range(minX, maxX);
+            int tries = 0;
+
+            while (Mathf.Abs(x - lastHoleX) < minHoleShift && tries < 10)
             {
-                candidates.Add(floorChunks[i]);
+                x = Random.Range(minX, maxX);
+                tries++;
+            }
+
+            if (Mathf.Abs(x - lastHoleX) < minHoleShift)
+            {
+                x = lastHoleX > 0f ? minX : maxX;
             }
         }
 
-        if (candidates.Count == 0)
-        {
-            return floorChunks[Random.Range(0, floorChunks.Length)];
-        }
-
-        return candidates[Random.Range(0, candidates.Count)];
+        lastHoleX = x;
+        chunk.SetHole(x, width, shaftHalfWidth);
+        chunk.PlaceProps(x, width, shaftHalfWidth);
     }
 
-    LevelChunk PickGap()
+    LevelChunk Pick(LevelChunk[] list, LevelChunk last)
     {
-        if (gapChunks.Length == 1)
+        if (list.Length == 1)
         {
-            return gapChunks[0];
+            return list[0];
         }
 
-        LevelChunk pick = gapChunks[Random.Range(0, gapChunks.Length)];
+        LevelChunk pick = list[Random.Range(0, list.Length)];
 
-        while (pick == lastGap)
+        while (pick == last)
         {
-            pick = gapChunks[Random.Range(0, gapChunks.Length)];
+            pick = list[Random.Range(0, list.Length)];
         }
 
         return pick;

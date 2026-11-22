@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +5,9 @@ public class PlayerController : MonoBehaviour
 {
     public InputActionReference moveInputRef;
     public InputActionReference jumpInputRef;
+    public InputActionReference dashInputRef;
 
+    public PlayerCombat combat;
     public Rigidbody2D rb;
     public Transform visual;
     public Transform feetPoint;
@@ -31,34 +32,54 @@ public class PlayerController : MonoBehaviour
     public float gapFallSpeed = 16f;
     public float gapFallAcceleration = 50f;
 
-    public int stompDmg = 1;
-    public float stompBounceVel = 16f;
-    public float stompMinFallSpeed = 2f;
-
-    public float stompHitstop = 0.05f;
-    public float stompShake = 0.6f;
+    public float dashSpeed = 32f;
+    public float dashTime = 0.16f;
+    public float dashCooldown = 0.35f;
+    public float dashEndSpeed = 0.35f;
+    public float dashBufferTime = 0.1f;
+    public int dashCharges = 1;
 
     public bool grounded;
     public bool inGap;
+    public bool dashing;
+    public bool lockFacing;
+    public float facing = 1f;
+    public float moveMult = 1f;
+    public float fallMult = 1f;
+    public float forcedFallSpeed;
+    public float preStepVelocityY;
 
     float moveInput;
     bool jumpHeld;
     bool isJumping;
     float jumpBufferTimer;
     float coyoteTimer;
-    float preStepVelocityY;
-    float facing = 1f;
+    float dashBufferTimer;
+    float dashTimer;
+    float dashCooldownTimer;
+    int dashesLeft;
+    Vector2 dashDir;
+
+    public bool CoyoteActive
+    {
+        get
+        {
+            return coyoteTimer > 0f;
+        }
+    }
 
     void OnEnable()
     {
         moveInputRef.action.Enable();
         jumpInputRef.action.Enable();
+        dashInputRef.action.Enable();
     }
 
     void OnDisable()
     {
         moveInputRef.action.Disable();
         jumpInputRef.action.Disable();
+        dashInputRef.action.Disable();
     }
 
     void Update()
@@ -75,13 +96,25 @@ public class PlayerController : MonoBehaviour
             jumpBufferTimer -= Time.unscaledDeltaTime;
         }
 
-        if (moveInput > 0.01f)
+        if (dashInputRef.action.WasPressedThisFrame())
         {
-            facing = 1f;
+            dashBufferTimer = dashBufferTime;
         }
-        else if (moveInput < -0.01f)
+        else
         {
-            facing = -1f;
+            dashBufferTimer -= Time.unscaledDeltaTime;
+        }
+
+        if (!lockFacing && !dashing)
+        {
+            if (moveInput > 0.01f)
+            {
+                facing = 1f;
+            }
+            else if (moveInput < -0.01f)
+            {
+                facing = -1f;
+            }
         }
 
         Vector3 scale = visual.localScale;
@@ -107,13 +140,39 @@ public class PlayerController : MonoBehaviour
         {
             coyoteTimer = coyoteTime;
             isJumping = false;
+            dashesLeft = dashCharges;
         }
         else
         {
             coyoteTimer -= Time.fixedDeltaTime;
         }
 
-        float targetSpeed = moveInput * runSpeed;
+        dashCooldownTimer -= Time.fixedDeltaTime;
+
+        if (!dashing && dashBufferTimer > 0f && dashesLeft > 0 && dashCooldownTimer <= 0f)
+        {
+            StartDash();
+        }
+
+        if (dashing)
+        {
+            dashTimer -= Time.fixedDeltaTime;
+            rb.gravityScale = 0f;
+            vel = dashDir * dashSpeed;
+
+            if (dashTimer <= 0f)
+            {
+                dashing = false;
+                dashCooldownTimer = dashCooldown;
+                vel = dashDir * dashSpeed * dashEndSpeed;
+            }
+
+            rb.linearVelocity = vel;
+            preStepVelocityY = vel.y;
+            return;
+        }
+
+        float targetSpeed = moveInput * runSpeed * moveMult;
         float accel;
 
         if (Mathf.Abs(moveInput) > 0.01f)
@@ -139,35 +198,43 @@ public class PlayerController : MonoBehaviour
             coyoteTimer = 0f;
         }
 
-        if (inGap)
+        if (forcedFallSpeed > 0f)
+        {
+            rb.gravityScale = 0f;
+            vel.y = -forcedFallSpeed;
+        }
+        else if (inGap)
         {
             rb.gravityScale = 0f;
 
             vel.y = Mathf.MoveTowards(
                 vel.y,
-                -gapFallSpeed,
+                -gapFallSpeed * fallMult,
                 gapFallAcceleration * Time.fixedDeltaTime
             );
         }
         else
         {
+            float grav;
+
             if (vel.y > 0f)
             {
                 if (isJumping && !jumpHeld)
                 {
-                    rb.gravityScale = gravityUp * jumpCutMult;
+                    grav = gravityUp * jumpCutMult;
                 }
                 else
                 {
-                    rb.gravityScale = gravityUp;
+                    grav = gravityUp;
                 }
             }
             else
             {
                 isJumping = false;
-                rb.gravityScale = gravityDown;
+                grav = gravityDown;
             }
 
+            rb.gravityScale = grav * fallMult;
             vel.y = Mathf.Max(vel.y, -maxFallSpeed);
         }
 
@@ -175,43 +242,56 @@ public class PlayerController : MonoBehaviour
         preStepVelocityY = vel.y;
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void StartDash()
     {
-        Stompable target =
-            collision.collider.GetComponentInParent<Stompable>();
+        Vector2 dir = combat.aimDir;
 
-        if (target == null)
+        if (grounded && dir.y < 0f)
         {
-            return;
+            dir = new Vector2(dir.x >= 0f ? 1f : -1f, 0f);
         }
 
-        if (preStepVelocityY > -stompMinFallSpeed)
-        {
-            return;
-        }
+        dashDir = dir.normalized;
+        dashing = true;
+        dashTimer = dashTime;
+        dashBufferTimer = 0f;
+        dashesLeft--;
+        isJumping = false;
+        facing = dashDir.x >= 0f ? 1f : -1f;
 
-        ContactPoint2D contact = collision.GetContact(0);
-
-        if (contact.normal.y < 0.5f)
-        {
-            return;
-        }
-
-        Stomp(target);
+        combat.CancelAction();
     }
 
-    void Stomp(Stompable target)
+    public void Bounce(float velY)
     {
-        Vector2 velocity = rb.linearVelocity;
-        velocity.y = stompBounceVel;
-        rb.linearVelocity = velocity;
+        Vector2 vel = rb.linearVelocity;
+        vel.y = velY;
+        rb.linearVelocity = vel;
 
         isJumping = false;
         coyoteTimer = 0f;
+        dashesLeft = dashCharges;
+    }
 
-        target.TakeStomp(stompDmg);
+    public void SetVelocity(Vector2 vel)
+    {
+        rb.linearVelocity = vel;
+    }
 
-        TimeManager.Instance.Hitstop(stompHitstop);
-        ScreenShake.Instance.Shake(stompShake);
+    public void SetVelocityX(float x)
+    {
+        Vector2 vel = rb.linearVelocity;
+        vel.x = x;
+        rb.linearVelocity = vel;
+    }
+
+    public void AddImpulse(Vector2 delta)
+    {
+        rb.linearVelocity += delta;
+    }
+
+    public void ClearJumpBuffer()
+    {
+        jumpBufferTimer = 0f;
     }
 }

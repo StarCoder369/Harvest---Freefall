@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b687869d304814823b2c29e0b858b4c4, type: 3}
+  m_Name: Shotgun
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Shotgun
+  slot: 1
+  fxColor: {r: 1, g: 1, b: 1, a: 0.5}
+  holdThreshold: 0.18
+  comboResetTime: 0.3
+  groundCombo:
+  - attackName: Blast
+    kind: 1
+    aimed: 1
+    damage: 0.8
+    windup: 0.05
+    active: 0.02
+    recovery: 0.42
+    chainTime: 0.45
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 6
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.7
+    lunge: 0
+    recoil: 9
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.15
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.4, y: 0.18}
+    projectileColor: {r: 1, g: 0.7, b: 0.3, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.35
+    projectileCount: 6
+    spread: 30
+    jitter: 4
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  airCombo:
+  - attackName: Blast
+    kind: 1
+    aimed: 1
+    damage: 0.8
+    windup: 0.05
+    active: 0.02
+    recovery: 0.42
+    chainTime: 0.45
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 6
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.05
+    shake: 0.7
+    lunge: 0
+    recoil: 9
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.15
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.4, y: 0.18}
+    projectileColor: {r: 1, g: 0.7, b: 0.3, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.35
+    projectileCount: 6
+    spread: 30
+    jitter: 4
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasGroundHold: 0
+  groundHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasAirHold: 0
+  airHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1

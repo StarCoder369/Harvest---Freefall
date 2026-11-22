@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public enum ChunkType
@@ -7,19 +6,16 @@ public enum ChunkType
     Gap
 }
 
-public enum HoleSide
-{
-    None,
-    Left,
-    Right
-}
-
 public class LevelChunk : MonoBehaviour, IPoolable
 {
     public ChunkType type;
-    public HoleSide holeSide;
     public Transform topAnchor;
     public Transform bottomAnchor;
+
+    public Transform leftSlab;
+    public Transform rightSlab;
+    public Transform[] groundProps;
+    public float propMargin = 1.5f;
 
     public float Height
     {
@@ -31,11 +27,80 @@ public class LevelChunk : MonoBehaviour, IPoolable
 
     public void OnSpawned()
     {
-        Stompable[] targets = GetComponentsInChildren<Stompable>(true);
+        Damageable[] targets = GetComponentsInChildren<Damageable>(true);
 
         for (int i = 0; i < targets.Length; i++)
         {
             targets[i].Revive();
+        }
+    }
+
+    public void SetHole(float holeCenterX, float holeWidth, float halfWidth)
+    {
+        float holeLeft = holeCenterX - holeWidth * 0.5f;
+        float holeRight = holeCenterX + holeWidth * 0.5f;
+
+        FitSlab(leftSlab, -halfWidth, holeLeft);
+        FitSlab(rightSlab, holeRight, halfWidth);
+    }
+
+    void FitSlab(Transform slab, float from, float to)
+    {
+        float width = to - from;
+
+        if (width < 0.05f)
+        {
+            slab.gameObject.SetActive(false);
+            return;
+        }
+
+        slab.gameObject.SetActive(true);
+
+        Vector3 pos = slab.localPosition;
+        pos.x = (from + to) * 0.5f;
+        slab.localPosition = pos;
+
+        Vector3 scale = slab.localScale;
+        scale.x = width;
+        slab.localScale = scale;
+    }
+
+    public void PlaceProps(float holeCenterX, float holeWidth, float halfWidth)
+    {
+        float holeLeft = holeCenterX - holeWidth * 0.5f;
+        float holeRight = holeCenterX + holeWidth * 0.5f;
+        float leftWidth = holeLeft + halfWidth;
+        float rightWidth = halfWidth - holeRight;
+
+        for (int i = 0; i < groundProps.Length; i++)
+        {
+            bool useLeft;
+
+            if (leftWidth < propMargin * 2f)
+            {
+                useLeft = false;
+            }
+            else if (rightWidth < propMargin * 2f)
+            {
+                useLeft = true;
+            }
+            else
+            {
+                useLeft = Random.Range(0f, leftWidth + rightWidth) < leftWidth;
+            }
+
+            float from = useLeft ? -halfWidth : holeRight;
+            float to = useLeft ? holeLeft : halfWidth;
+            float x = (from + to) * 0.5f;
+
+            if (to - from > propMargin * 2f)
+            {
+                x = Random.Range(from + propMargin, to - propMargin);
+            }
+
+            Vector3 pos = groundProps[i].localPosition;
+            pos.x = x;
+            groundProps[i].localPosition = pos;
         }
     }
 }
