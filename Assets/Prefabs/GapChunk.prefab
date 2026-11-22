@@ -55,8 +55,8 @@ MonoBehaviour:
   leftSlab: {fileID: 0}
   rightSlab: {fileID: 0}
   groundProps:
-  - {fileID: 900742120068018905, guid: 907dd04f4122c4992a40295e5841e263, type: 3}
-  - {fileID: 900742120068018905, guid: 907dd04f4122c4992a40295e5841e263, type: 3}
+  - {fileID: 1637242729943180122, guid: 5b8a50db2d34b4649a7ab2e9091789d3, type: 3}
+  - {fileID: 1637242729943180122, guid: 5b8a50db2d34b4649a7ab2e9091789d3, type: 3}
   propMargin: 1.5
 --- !u!1 &2657517153769729632
 GameObject:
