@@ -9,6 +9,8 @@ public class PlayerController : MonoBehaviour, IHittable
 
     [Header("Sounds")]
     public AudioSource jumpSound;
+    public float jumpMinVol = 0.17f;
+    public float jumpMaxVol = 0.22f;
 
     public PlayerCombat combat;
     public Rigidbody2D rb;
@@ -367,6 +369,7 @@ public class PlayerController : MonoBehaviour, IHittable
 
                 if (jumpSound != null)
                 {
+                    jumpSound.volume = Random.Range(jumpMinVol, jumpMaxVol);
                     jumpSound.Play();
                 }
 
