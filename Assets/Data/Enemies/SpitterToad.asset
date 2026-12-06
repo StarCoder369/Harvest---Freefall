@@ -1,0 +1,230 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f3292547c6943eca1e275b6713270c, type: 3}
+  m_Name: SpitterToad
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: Spitter Toad
+  sprite: {fileID: 0}
+  tint: {r: 0.7, g: 0.85, b: 0.2, a: 1}
+  bodySize: {x: 1.1, y: 0.9}
+  maxHealth: 8
+  knockbackMult: 1
+  stompable: 1
+  isBoss: 0
+  phaseTwo: {fileID: 0}
+  phaseTwoThreshold: 0.5
+  drops:
+  - item: {fileID: 11400000, guid: cd39e0564fec54cbf9114fa51681147a, type: 2}
+    amount: {x: 1, y: 2}
+    chance: 0.7
+  - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
+    amount: {x: 1, y: 2}
+    chance: 0.6
+  mode: 0
+  stationary: 0
+  artFacesRight: 1
+  interruptible: 1
+  hurtDrag: 10
+  spawnAttackDelay: 1
+  attackGap: 0.2
+  deathLinger: 0
+  gravityOnDeath: 1
+  deathGravity: 3
+  contactDamage: 0
+  contactKnockback: {x: 6, y: 4}
+  contactInterval: 0.8
+  senses:
+    range: 10
+    loseRange: 14
+    requireSight: 1
+    sightLayer:
+      serializedVersion: 2
+      m_Bits: 64
+    memoryTime: 2
+    aggroOnHit: 1
+    hitMemory: 4
+  behaviour:
+    idleTime: {x: 1, y: 3}
+    wander: 1
+    wanderTime: {x: 1.5, y: 3.5}
+    wanderRadius: 5
+    leashRadius: 8
+    stopDistance: 1
+    retreatDistance: 0
+    hoverHeight: 3
+    strafeRadius: 0
+    strafeSpeed: 1.5
+  ground:
+    walkSpeed: 2
+    runSpeed: 4
+    acceleration: 30
+    airControl: 0.3
+    maxFallSpeed: 25
+    avoidEdges: 1
+    edgeCheckDistance: 0.4
+    edgeCheckDepth: 1.2
+    wallCheckDistance: 0.3
+    canJump: 0
+    jumpVelocity: 12
+    jumpCooldown: 1
+    jumpIfTargetAbove: 2
+    jumpHorizontalRange: 4
+    hopper: 1
+    hopVelocity: 10
+    hopInterval: {x: 0.6, y: 1.2}
+  flight:
+    flySpeed: 3
+    chaseSpeed: 5
+    acceleration: 12
+    arriveRadius: 1.5
+    bobAmount: 0.3
+    bobSpeed: 2
+    avoidRadius: 0.4
+    avoidDistance: 1.5
+    avoidForce: 6
+  hybrid:
+    rule: 0
+    flyAboveThreshold: 2
+    switchTime: {x: 3, y: 6}
+    switchCooldown: 1.5
+    idleFlying: 0
+    takeOffVelocity: 8
+  anims:
+    idle:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    move:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    airIdle:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    airMove:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    jump:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    fall:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    hurt:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    death:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    speedParam: 
+    groundedParam: 
+    airborneParam: 
+  attacks:
+  - attackName: Acid Lob
+    kind: 1
+    weight: 1
+    minRange: 3
+    maxRange: 11
+    cooldown: 2.8
+    needsSight: 1
+    groundOnly: 0
+    airOnly: 0
+    chainOnly: 0
+    chainTo: -1
+    chainChance: 1
+    windup: 0.5
+    active: 0.05
+    recovery: 0.6
+    superArmor: 0
+    faceTarget: 1
+    trackWindup: 0
+    damage: 1.5
+    hitOffset: {x: 1, y: 0}
+    hitSize: {x: 1.5, y: 1}
+    knockback: {x: 6, y: 3}
+    stun: 0.3
+    hitstop: 0.05
+    shake: 0.4
+    dashSpeed: 12
+    dashLaunchUp: 0
+    dashAimed: 0
+    stopOnHit: 1
+    projectilePrefab: {fileID: 3556624478427388191, guid: 37f998b2740704e539477a43e47e28ec, type: 3}
+    projectileCount: 1
+    spread: 0
+    aimAtTarget: 1
+    aimAngle: 0
+    leadTarget: 0
+    muzzleOffset: {x: 0.6, y: 0}
+    projectileSpeed: 14
+    projectileLife: 2.5
+    projectileGravity: 10
+    projectileBounces: 0
+    projectileSize: {x: 0.4, y: 0.4}
+    projectileColor: {r: 0.6, g: 1, b: 0.2, a: 1}
+    shots: 1
+    shotInterval: 0.2
+    explosionRadius: 0
+    suicide: 0
+    summonPrefab: {fileID: 0}
+    summonCount: 2
+    windupAnim:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    activeAnim:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    recoveryAnim:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1

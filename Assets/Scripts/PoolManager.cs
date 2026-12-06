@@ -24,8 +24,7 @@ public class PoolManager : MonoBehaviour
 
     public PoolEntry[] prewarm;
 
-    // Dictionaries are <Key, Value>. The Queue<GameObject> is the Value.
-    Dictionary<GameObject, Queue<GameObject>> pools = new();
+    Dictionary<GameObject, Queue<GameObject>> pools = new Dictionary<GameObject, Queue<GameObject>>();
 
     void Awake()
     {
@@ -33,14 +32,19 @@ public class PoolManager : MonoBehaviour
 
         for (int i = 0; i < prewarm.Length; i++)
         {
-            Queue<GameObject> queue = GetQueue(prewarm[i].prefab);
+            Prewarm(prewarm[i].prefab, prewarm[i].count);
+        }
+    }
 
-            for (int j = 0; j < prewarm[i].count; j++)
-            {
-                GameObject obj = CreateNew(prewarm[i].prefab);
-                obj.SetActive(false);
-                queue.Enqueue(obj);
-            }
+    public void Prewarm(GameObject prefab, int count)
+    {
+        Queue<GameObject> queue = GetQueue(prefab);
+
+        while (queue.Count < count)
+        {
+            GameObject obj = CreateNew(prefab);
+            obj.SetActive(false);
+            queue.Enqueue(obj);
         }
     }
 

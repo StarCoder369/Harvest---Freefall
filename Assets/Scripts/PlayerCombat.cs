@@ -17,7 +17,6 @@ public enum CombatState
 public class PlayerCombat : MonoBehaviour
 {
     public InputActionReference attackInputRef;
-    public InputActionReference swapInputRef;
     public InputActionReference aimInputRef;
     public InputActionReference jumpInputRef;
 
@@ -28,8 +27,18 @@ public class PlayerCombat : MonoBehaviour
     public LayerMask gndLayer;
 
     public WeaponData unarmed;
-    public WeaponData meleeWeapon;
-    public WeaponData rangedWeapon;
+    public WeaponData activeWeapon;
+    public int slotIndex;
+
+    [Header("Deflect (bounce back enemy projectiles)")]
+    public float deflectWindow = 0.12f;
+    public float deflectCooldown = 0.7f;
+    public float deflectDamageMult = 2f;
+    public float deflectSpeedMult = 1.3f;
+    bool deflectOpen;
+    float nextDeflectTime;
+    Collider2D[] projResults = new Collider2D[32];
+    ContactFilter2D projFilter;
     public GameObject defaultProjectilePrefab;
 
     public SpriteRenderer meleeFx;
@@ -88,7 +97,6 @@ public class PlayerCombat : MonoBehaviour
     float attackBuffer;
     float comboTimer;
     bool comboAir;
-    bool usingRanged;
     bool holding;
     bool holdAir;
     float holdTimer;
@@ -113,17 +121,7 @@ public class PlayerCombat : MonoBehaviour
 
     public WeaponData Current
     {
-        get
-        {
-            WeaponData w = usingRanged ? rangedWeapon : meleeWeapon;
-
-            if (w == null)
-            {
-                return unarmed;
-            }
-
-            return w;
-        }
+        get { return activeWeapon != null ? activeWeapon : unarmed; }
     }
 
     void Awake()
@@ -140,31 +138,54 @@ public class PlayerCombat : MonoBehaviour
         playerLayerIndex = gameObject.layer;
         markerScale = aimMarker.localScale;
         meleeFx.enabled = false;
+        projFilter = ContactFilter2D.noFilter;
+
     }
 
     void OnEnable()
     {
         attackInputRef.action.Enable();
-        swapInputRef.action.Enable();
         aimInputRef.action.Enable();
     }
 
     void OnDisable()
     {
         attackInputRef.action.Disable();
-        swapInputRef.action.Disable();
         aimInputRef.action.Disable();
         SetEnemyCollision(true);
         ReleaseSlow();
+    }
+
+    void Start()
+    {
+        if (PlayerInventory.Instance != null)
+        {
+            PlayerInventory.Instance.Changed += RefreshFromInventory;
+        }
+
+        slotIndex = 1;
+        RefreshFromInventory();
+    }
+
+    void OnDestroy()
+    {
+        if (PlayerInventory.Instance != null)
+        {
+            PlayerInventory.Instance.Changed -= RefreshFromInventory;
+        }
     }
 
     void Update()
     {
         UpdateAim();
 
-        if (swapInputRef.action.WasPressedThisFrame())
+        Keyboard kb = Keyboard.current;
+        if (kb != null)
         {
-            TrySwap();
+            for (int i = 0; i < PlayerInventory.SlotCount; i++)
+            {
+                if (kb[Key.Digit1 + i].wasPressedThisFrame) { SelectSlot(i); }
+            }
         }
 
         if (attackInputRef.action.WasPressedThisFrame())
@@ -243,38 +264,62 @@ public class PlayerCombat : MonoBehaviour
     public void Equip(WeaponData w)
     {
         CancelAction();
-
-        if (w.slot == WeaponSlot.Ranged)
-        {
-            rangedWeapon = w;
-            usingRanged = true;
-        }
-        else
-        {
-            meleeWeapon = w;
-            usingRanged = false;
-        }
-
+        activeWeapon = w;
         comboIndex = 0;
     }
 
-    void TrySwap()
+    WeaponData SlotWeapon(int idx)
     {
-        bool committed = state == CombatState.Windup || state == CombatState.Active || state == CombatState.StompDive || state == CombatState.RageStomp;
+        if (idx == 0) { return unarmed; }
+        PlayerInventory inv = PlayerInventory.Instance;
+        return inv != null ? inv.slots[idx] : null;
+    }
 
-        if (committed)
-        {
-            return;
-        }
+    bool Committed()
+    {
+        return state == CombatState.Windup || state == CombatState.Active || state == CombatState.StompDive || state == CombatState.RageStomp;
+    }
 
-        if (!usingRanged && rangedWeapon == null)
-        {
-            return;
-        }
-
+    public void SelectSlot(int idx)
+    {
+        WeaponData w = SlotWeapon(idx);
+        if (w == null || Committed()) { return; }
         CancelAction();
-        usingRanged = !usingRanged;
+        slotIndex = idx;
+        activeWeapon = w;
         comboIndex = 0;
+    }
+
+    public void RefreshFromInventory()
+    {
+        WeaponData w = SlotWeapon(slotIndex);
+        if (w == null) { slotIndex = 0; w = unarmed; }
+        if (w != activeWeapon)
+        {
+            CancelAction();
+            activeWeapon = w;
+            comboIndex = 0;
+        }
+    }
+
+    void TryDeflect(Vector2 center, Vector2 size, float angle)
+    {
+        int n = Physics2D.OverlapBox(center, size, angle, projFilter, projResults);
+        bool any = false;
+
+        for (int i = 0; i < n; i++)
+        {
+            Projectile p = projResults[i].GetComponentInParent<Projectile>();
+            if (p == null || !p.IsHostile) { continue; }
+            p.Reflect(aimDir, deflectDamageMult, deflectSpeedMult);
+            any = true;
+        }
+
+        if (any)
+        {
+            deflectOpen = false;
+            GameFeel.Impact(0.08f, 0.6f);
+        }
     }
 
     public void CancelAction()
@@ -290,6 +335,7 @@ public class PlayerCombat : MonoBehaviour
         state = CombatState.Idle;
         pc.moveMult = 1f;
         pc.fallMult = 1f;
+        pc.jumpMult = 1f;
         pc.lockFacing = false;
         pc.forcedFallSpeed = 0f;
         meleeFx.enabled = false;
@@ -391,6 +437,7 @@ public class PlayerCombat : MonoBehaviour
         FaceAim();
         pc.moveMult = a.moveMult;
         pc.fallMult = pc.grounded ? 1f : a.fallMult;
+        pc.jumpMult = a.jumpMult;
 
         if (a.slowScale < 1f)
         {
@@ -452,6 +499,7 @@ public class PlayerCombat : MonoBehaviour
         FaceAim();
         pc.moveMult = a.moveMult;
         pc.fallMult = pc.grounded ? 1f : a.fallMult;
+        pc.jumpMult = a.jumpMult;
     }
 
     void UpdateAttack()
@@ -518,6 +566,8 @@ public class PlayerCombat : MonoBehaviour
         {
             meleeFx.color = Current.fxColor;
             meleeFx.enabled = true;
+            deflectOpen = Time.time >= nextDeflectTime;
+            if (deflectOpen) { nextDeflectTime = Time.time + deflectCooldown; }
         }
     }
 
@@ -527,6 +577,7 @@ public class PlayerCombat : MonoBehaviour
         comboTimer = Current.comboResetTime;
         pc.moveMult = 1f;
         pc.fallMult = 1f;
+        pc.jumpMult = 1f;
         pc.lockFacing = false;
         meleeFx.enabled = false;
     }
@@ -536,6 +587,7 @@ public class PlayerCombat : MonoBehaviour
         Vector2 dir = cur.aimed ? aimDir : new Vector2(pc.facing, 0f);
         Vector2 center = rb.position + dir * cur.hitOffset;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        if (deflectOpen && attackTime - cur.windup <= deflectWindow) { TryDeflect(center, cur.hitSize, angle); }
 
         meleeFx.transform.position = center;
         meleeFx.transform.rotation = Quaternion.Euler(0f, 0f, angle);
@@ -643,6 +695,7 @@ public class PlayerCombat : MonoBehaviour
 
         pc.lockFacing = false;
         pc.fallMult = 1f;
+        pc.jumpMult = 1f;
         pc.forcedFallSpeed = diveSpeed;
         pc.moveMult = diveAirControl;
     }

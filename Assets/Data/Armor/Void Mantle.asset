@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8667c836a39334148be0e19a14154332, type: 3}
+  m_Name: Void Mantle
+  m_EditorClassIdentifier: Assembly-CSharp::ArmorData
+  armorName: Void Mantle
+  icon: {fileID: 0}
+  description: The ultimate set.
+  tier: 5
+  bonusHealth: 6
+  damageReduction: 0.25
+  moveSpeedMult: 1
+  extraDashes: 1
+  recipe:
+  - item: {fileID: 11400000, guid: 0c413d7e7acf048f8ae3b3cb07ebf52c, type: 2}
+    amount: 12
+  - item: {fileID: 11400000, guid: 2f3a82a42f4b64b73821d43293fe6eb7, type: 2}
+    amount: 4
+  - item: {fileID: 11400000, guid: 206d394b1b6584ac4b886189df466f3d, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: 2209934d2a83549f2889e6769a3b54cd, type: 2}
+    amount: 6

@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b687869d304814823b2c29e0b858b4c4, type: 3}
+  m_Name: Fang Crossbow
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Fang Crossbow
+  slot: 1
+  fxColor: {r: 1, g: 1, b: 0.8, a: 0.5}
+  holdThreshold: 0.18
+  comboResetTime: 0.4
+  groundCombo:
+  - attackName: Bolt
+    kind: 1
+    aimed: 1
+    damage: 4
+    windup: 0.06
+    active: 0.02
+    recovery: 0.35
+    chainTime: 0.175
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 0.25
+    lunge: 0
+    recoil: 1
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.7, y: 0.18}
+    projectileColor: {r: 1, g: 1, b: 0.7, a: 1}
+    projectileSpeed: 38
+    projectileLife: 1
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 1
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  airCombo:
+  - attackName: Bolt
+    kind: 1
+    aimed: 1
+    damage: 4
+    windup: 0.06
+    active: 0.02
+    recovery: 0.35
+    chainTime: 0.175
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 0.25
+    lunge: 0
+    recoil: 1
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.7, y: 0.18}
+    projectileColor: {r: 1, g: 1, b: 0.7, a: 1}
+    projectileSpeed: 38
+    projectileLife: 1
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 1
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasGroundHold: 1
+  groundHold:
+    attackName: Charged Bolt
+    kind: 1
+    aimed: 1
+    damage: 4
+    windup: 0.05
+    active: 0.02
+    recovery: 0.4
+    chainTime: 0.2
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 0.25
+    lunge: 0
+    recoil: 3
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 1.1, y: 0.25}
+    projectileColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+    projectileSpeed: 46
+    projectileLife: 0.9
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 3
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.7
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 2.5
+    chargeRangeMult: 1.4
+    chargeKnockMult: 1
+  hasAirHold: 0
+  airHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  icon: {fileID: 0}
+  description: Piercing bolts. Hold to charge a strong shot.
+  tier: 2
+  recipe:
+  - item: {fileID: 11400000, guid: e2a3568a2af3642a38b22bb7fcb0e6dd, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: 96a86c2421bbc4bfa87e4d75377f473e, type: 2}
+    amount: 4
+  - item: {fileID: 11400000, guid: 82fb1cf04d0e041bda11a0a014bd34ee, type: 2}
+    amount: 6

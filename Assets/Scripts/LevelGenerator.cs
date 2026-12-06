@@ -22,17 +22,68 @@ public class LevelGenerator : MonoBehaviour
     public float minHoleShift = 8f;
     public float firstHoleX = 8f;
 
+    public LayerMask groundLayer;
+    public bool spawnEnemies = true;
+
+    [Range(0f, 2f)]
+    public float enemyDensity = 1f;
+    public float densityPerSection = 0.15f;
+
+    public int safeChunks = 2;
+    public EnemySpawnTable[] prewarmTables;
+
+    [Header("Checkpoints")]
+    public Checkpoint checkpointPrefab;
+    public int floorsPerCheckpoint = 15;
+    public int section = 1;
+
     List<LevelChunk> active = new List<LevelChunk>();
     ChunkType nextType = ChunkType.Floor;
     LevelChunk lastFloor;
     LevelChunk lastGap;
     float lastHoleX;
     bool firstFloor = true;
+    int spawnedCount;
     float nextTopY;
+
+    bool stopped;
+    int floorsInSection;
+    float sectionStartY;
+    float estSectionDepth;
+    Checkpoint currentCheckpoint;
+
+    public Checkpoint CurrentCheckpoint
+    {
+        get
+        {
+            return currentCheckpoint;
+        }
+    }
+
+    public float EstimatedSectionDepth
+    {
+        get
+        {
+            return estSectionDepth;
+        }
+    }
 
     void Start()
     {
+        for (int i = 0; i < prewarmTables.Length; i++)
+        {
+            prewarmTables[i].Prewarm();
+        }
+
+        if (checkpointPrefab != null)
+        {
+            PoolManager.Instance.Prewarm(checkpointPrefab.gameObject, 1);
+        }
+
         nextTopY = startY;
+        sectionStartY = startY;
+        estSectionDepth = Estimate();
+        EnemySpawnTable.CurrentSection = section;
         Refill();
     }
 
@@ -42,9 +93,38 @@ public class LevelGenerator : MonoBehaviour
         Cleanup();
     }
 
+    float Estimate()
+    {
+        float perFloor = AvgHeight(floorChunks) + AvgHeight(gapChunks) * gapChanceAfterFloor;
+        return Mathf.Max(10f, perFloor * floorsPerCheckpoint);
+    }
+
+    float AvgHeight(LevelChunk[] list)
+    {
+        if (list == null || list.Length == 0)
+        {
+            return 0f;
+        }
+
+        float sum = 0f;
+
+        for (int i = 0; i < list.Length; i++)
+        {
+            sum += Mathf.Abs(list[i].topAnchor.position.y - list[i].bottomAnchor.position.y);
+        }
+
+        return sum / list.Length;
+    }
+
+    public float MetersToCheckpoint(float playerY)
+    {
+        float end = (stopped && currentCheckpoint != null) ? currentCheckpoint.FloorY : sectionStartY - estSectionDepth;
+        return Mathf.Max(0f, playerY - end);
+    }
+
     void Refill()
     {
-        while (nextTopY > player.position.y - spawnAhead)
+        while (!stopped && nextTopY > player.position.y - spawnAhead)
         {
             SpawnNext();
         }
@@ -52,16 +132,34 @@ public class LevelGenerator : MonoBehaviour
 
     void Cleanup()
     {
-        while (active.Count > 0 &&
-               active[0].bottomAnchor.position.y > player.position.y + despawnBehind)
+        while (active.Count > 0 && active[0].bottomAnchor.position.y > player.position.y + despawnBehind)
         {
             PoolManager.Instance.Despawn(active[0].gameObject);
             active.RemoveAt(0);
         }
     }
 
+    void SpawnCheckpoint()
+    {
+        float anchorOffset = checkpointPrefab.topAnchor.position.y - checkpointPrefab.transform.position.y;
+        GameObject obj = PoolManager.Instance.Spawn(checkpointPrefab.gameObject, new Vector3(0f, nextTopY - anchorOffset, 0f), Quaternion.identity);
+        Checkpoint cp = obj.GetComponent<Checkpoint>();
+
+        active.Add(cp);
+        currentCheckpoint = cp;
+        nextTopY -= Mathf.Max(cp.Height, 1f);
+        stopped = true;
+        estSectionDepth = Mathf.Max(10f, sectionStartY - cp.FloorY);
+    }
+
     void SpawnNext()
     {
+        if (checkpointPrefab != null && floorsInSection >= floorsPerCheckpoint && nextType == ChunkType.Floor)
+        {
+            SpawnCheckpoint();
+            return;
+        }
+
         LevelChunk prefab;
         bool isFloor = nextType == ChunkType.Floor;
 
@@ -96,21 +194,60 @@ public class LevelGenerator : MonoBehaviour
 
         float anchorOffset = prefab.topAnchor.position.y - prefab.transform.position.y;
 
-        GameObject obj = PoolManager.Instance.Spawn(
-            prefab.gameObject,
-            new Vector3(0f, nextTopY - anchorOffset, 0f),
-            Quaternion.identity
-        );
+        GameObject obj = PoolManager.Instance.Spawn(prefab.gameObject, new Vector3(0f, nextTopY - anchorOffset, 0f), Quaternion.identity);
 
         LevelChunk chunk = obj.GetComponent<LevelChunk>();
 
         if (isFloor)
         {
             ScatterHole(chunk);
+            floorsInSection++;
+        }
+
+        spawnedCount++;
+
+        if (spawnEnemies && spawnedCount > safeChunks)
+        {
+            float density = Mathf.Min(2.5f, enemyDensity + (section - 1) * densityPerSection);
+            chunk.PlaceEnemies(density, groundLayer);
         }
 
         active.Add(chunk);
         nextTopY -= Mathf.Max(chunk.Height, 1f);
+    }
+
+    public void ShiftWorld(Vector3 shift)
+    {
+        for (int i = 0; i < active.Count; i++)
+        {
+            active[i].transform.position += shift;
+        }
+
+        nextTopY += shift.y;
+        sectionStartY += shift.y;
+        Physics2D.SyncTransforms();
+    }
+
+    public void ResumeAfterCheckpoint()
+    {
+        section++;
+        EnemySpawnTable.CurrentSection = section;
+        nextTopY = currentCheckpoint.bottomAnchor.position.y;
+        sectionStartY = nextTopY;
+        floorsInSection = 0;
+        spawnedCount = 0;
+        nextType = ChunkType.Floor;
+        firstFloor = true;
+        stopped = false;
+    }
+
+    public BossArena BeginBoss(BossArena prefab)
+    {
+        stopped = true;
+
+        Vector3 offset = prefab.topAnchor.position - prefab.transform.position;
+        Vector3 pos = currentCheckpoint.bottomAnchor.position - offset;
+        return Instantiate(prefab, pos, Quaternion.identity);
     }
 
     void ScatterHole(LevelChunk chunk)

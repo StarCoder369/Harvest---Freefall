@@ -38,6 +38,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -75,6 +76,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -112,6 +114,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.3
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -150,6 +153,7 @@ MonoBehaviour:
     pogo: 15
     moveMult: 0.5
     fallMult: 0.2
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -187,6 +191,7 @@ MonoBehaviour:
     pogo: 15
     moveMult: 0.5
     fallMult: 0.2
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -226,6 +231,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -265,11 +271,12 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.3
     fallMult: 0.1
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.4, y: 1.8}
     projectileColor: {r: 0.6, g: 0.9, b: 1, a: 0.9}
     projectileSpeed: 22
-    projectileLife: 0.3
+    projectileLife: 2
     projectileCount: 1
     spread: 0
     jitter: 0

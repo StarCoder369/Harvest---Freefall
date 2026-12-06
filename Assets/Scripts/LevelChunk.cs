@@ -1,5 +1,3 @@
-
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum ChunkType
@@ -8,7 +6,7 @@ public enum ChunkType
     Gap
 }
 
-public class LevelChunk : MonoBehaviour, IPoolable
+public class LevelChunk : MonoBehaviour
 {
     public ChunkType type;
 
@@ -21,18 +19,7 @@ public class LevelChunk : MonoBehaviour, IPoolable
     public Transform[] groundProps;
     public float propMargin = 1.5f;
 
-    public Transform[] enemiesToPlace;
-
-    [Header("Enemy Spawn Area")]
-    public Vector2 enemySpawnAreaCenter;
-    public Vector2 enemySpawnAreaSize = new Vector2(8f, 3f);
-
-    public float enemyMargin = 1.5f;
-
-    [Range(0f, 1f)]
-    public float enemySpawnChance = 0.5f;
-
-    List<GameObject> placedEnemies;
+    EnemySpawnZone[] zones;
 
     public float Height
     {
@@ -42,14 +29,9 @@ public class LevelChunk : MonoBehaviour, IPoolable
         }
     }
 
-    public void OnSpawned()
+    void Awake()
     {
-        Damageable[] targets = GetComponentsInChildren<Damageable>(true);
-
-        for (int i = 0; i < targets.Length; i++)
-        {
-            targets[i].Revive();
-        }
+        zones = GetComponentsInChildren<EnemySpawnZone>(true);
     }
 
     public void SetHole(float holeCenterX, float holeWidth, float halfWidth)
@@ -122,67 +104,15 @@ public class LevelChunk : MonoBehaviour, IPoolable
         }
     }
 
-    public void PlaceEnemies()
+    public void PlaceEnemies(float density, LayerMask groundLayer)
     {
-        List<GameObject> placed = new List<GameObject>();
+        Physics2D.SyncTransforms();
 
-        float minX = enemySpawnAreaCenter.x - enemySpawnAreaSize.x * 0.5f + enemyMargin;
-        float maxX = enemySpawnAreaCenter.x + enemySpawnAreaSize.x * 0.5f - enemyMargin;
-        float minY = enemySpawnAreaCenter.y - enemySpawnAreaSize.y * 0.5f + enemyMargin;
-        float maxY = enemySpawnAreaCenter.y + enemySpawnAreaSize.y * 0.5f - enemyMargin;
-
-        if (minX >= maxX || minY >= maxY)
+        for (int i = 0; i < zones.Length; i++)
         {
-            placedEnemies = placed;
-            return;
+            zones[i].Spawn(density, groundLayer);
         }
 
-        for (int i = 0; i < enemiesToPlace.Length; i++)
-        {
-            if (Random.value > enemySpawnChance)
-            {
-                continue;
-            }
-
-            Transform enemyPrefab = enemiesToPlace[i];
-
-            if (enemyPrefab == null)
-            {
-                continue;
-            }
-
-            float x = Random.Range(minX, maxX);
-            float y = Random.Range(minY, maxY);
-
-            Vector3 spawnPos = new Vector3(x, y, 0f);
-
-            GameObject enemy = Instantiate(enemyPrefab.gameObject, transform);
-
-            enemy.transform.SetLocalPositionAndRotation(spawnPos, enemyPrefab.localRotation);
-            placed.Add(enemy);
-        }
-
-        placedEnemies = placed;
-    }
-
-    public void ResetEnemies()
-    {
-        foreach (GameObject enemy in placedEnemies)
-        {
-            placedEnemies.Remove(enemy);
-            Destroy(enemy);
-        }
-    }
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.yellow;
-
-        Matrix4x4 previousMatrix = Gizmos.matrix;
-        Gizmos.matrix = transform.localToWorldMatrix;
-
-        Gizmos.DrawWireCube(enemySpawnAreaCenter, enemySpawnAreaSize);
-
-        Gizmos.matrix = previousMatrix;
+        Physics2D.SyncTransforms();
     }
 }

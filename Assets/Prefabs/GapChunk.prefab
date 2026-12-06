@@ -30,6 +30,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5183668352161275496}
   - {fileID: 4087345445027916640}
   - {fileID: 6931175011492050366}
   - {fileID: 4433021550386557527}
@@ -54,9 +55,7 @@ MonoBehaviour:
   bottomAnchor: {fileID: 6931175011492050366}
   leftSlab: {fileID: 0}
   rightSlab: {fileID: 0}
-  groundProps:
-  - {fileID: 1637242729943180122, guid: 5b8a50db2d34b4649a7ab2e9091789d3, type: 3}
-  - {fileID: 1637242729943180122, guid: 5b8a50db2d34b4649a7ab2e9091789d3, type: 3}
+  groundProps: []
   propMargin: 1.5
 --- !u!1 &2657517153769729632
 GameObject:
@@ -227,6 +226,60 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!1 &4377503434789387259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5183668352161275496}
+  - component: {fileID: 5826627344216726769}
+  m_Layer: 0
+  m_Name: EnemyZone_Air
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5183668352161275496
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377503434789387259}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -25.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2216556073964660654}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5826627344216726769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377503434789387259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb468acace4249ee8fbc980049d7ec3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnZone
+  table: {fileID: 11400000, guid: b4aa04c3c2f9f4431a568b87ae6fc96b, type: 2}
+  placement: 1
+  size: {x: 44, y: 24.05}
+  countRange: {x: 2, y: 5}
+  chance: 0.844
+  margin: 1
+  spacing: 2
+  airClearance: 1
+  groundSkin: 0.02
+  placeTries: 8
 --- !u!1 &5414068584731201373
 GameObject:
   m_ObjectHideFlags: 0
@@ -254,8 +307,8 @@ Transform:
   m_GameObject: {fileID: 5414068584731201373}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -25, y: -25, z: 0}
-  m_LocalScale: {x: 5, y: 50, z: 1}
+  m_LocalPosition: {x: -25, y: -20, z: 0}
+  m_LocalScale: {x: 5, y: 40, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2216556073964660654}
@@ -390,7 +443,7 @@ Transform:
   m_GameObject: {fileID: 7121229285152555738}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -50, z: 0}
+  m_LocalPosition: {x: 0, y: -40, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -423,8 +476,8 @@ Transform:
   m_GameObject: {fileID: 7192958465210014140}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25, y: -25, z: 0}
-  m_LocalScale: {x: 5, y: 50, z: 1}
+  m_LocalPosition: {x: 25, y: -20, z: 0}
+  m_LocalScale: {x: 5, y: 40, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2216556073964660654}

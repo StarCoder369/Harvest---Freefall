@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8667c836a39334148be0e19a14154332, type: 3}
+  m_Name: Stone Aegis
+  m_EditorClassIdentifier: Assembly-CSharp::ArmorData
+  armorName: Stone Aegis
+  icon: {fileID: 0}
+  description: Heavy but sturdy.
+  tier: 3
+  bonusHealth: 4
+  damageReduction: 0.18
+  moveSpeedMult: 0.92
+  extraDashes: 0
+  recipe:
+  - item: {fileID: 11400000, guid: d906e89deb9fd470d96349ada5123ecc, type: 2}
+    amount: 6
+  - item: {fileID: 11400000, guid: 96a86c2421bbc4bfa87e4d75377f473e, type: 2}
+    amount: 8
+  - item: {fileID: 11400000, guid: 2209934d2a83549f2889e6769a3b54cd, type: 2}
+    amount: 4

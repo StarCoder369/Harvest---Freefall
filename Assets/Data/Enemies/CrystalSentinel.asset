@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95f3292547c6943eca1e275b6713270c, type: 3}
+  m_Name: CrystalSentinel
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  displayName: Enemy
+  sprite: {fileID: 0}
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  bodySize: {x: 1, y: 1}
+  maxHealth: 6
+  knockbackMult: 1
+  stompable: 1
+  isBoss: 0
+  phaseTwo: {fileID: 0}
+  phaseTwoThreshold: 0.5
+  drops: []
+  mode: 0
+  stationary: 0
+  artFacesRight: 1
+  interruptible: 1
+  hurtDrag: 10
+  spawnAttackDelay: 1
+  attackGap: 0.2
+  deathLinger: 0
+  gravityOnDeath: 1
+  deathGravity: 3
+  contactDamage: 0
+  contactKnockback: {x: 6, y: 4}
+  contactInterval: 0.8
+  senses:
+    range: 10
+    loseRange: 14
+    requireSight: 1
+    sightLayer:
+      serializedVersion: 2
+      m_Bits: 0
+    memoryTime: 2
+    aggroOnHit: 1
+    hitMemory: 4
+  behaviour:
+    idleTime: {x: 1, y: 3}
+    wander: 1
+    wanderTime: {x: 1.5, y: 3.5}
+    wanderRadius: 5
+    leashRadius: 8
+    stopDistance: 1
+    retreatDistance: 0
+    hoverHeight: 3
+    strafeRadius: 0
+    strafeSpeed: 1.5
+  ground:
+    walkSpeed: 2
+    runSpeed: 4
+    acceleration: 30
+    airControl: 0.3
+    maxFallSpeed: 25
+    avoidEdges: 1
+    edgeCheckDistance: 0.4
+    edgeCheckDepth: 1.2
+    wallCheckDistance: 0.3
+    canJump: 0
+    jumpVelocity: 12
+    jumpCooldown: 1
+    jumpIfTargetAbove: 2
+    jumpHorizontalRange: 4
+    hopper: 0
+    hopVelocity: 10
+    hopInterval: {x: 0.6, y: 1.2}
+  flight:
+    flySpeed: 3
+    chaseSpeed: 5
+    acceleration: 12
+    arriveRadius: 1.5
+    bobAmount: 0.3
+    bobSpeed: 2
+    avoidRadius: 0.4
+    avoidDistance: 1.5
+    avoidForce: 6
+  hybrid:
+    rule: 0
+    flyAboveThreshold: 2
+    switchTime: {x: 3, y: 6}
+    switchCooldown: 1.5
+    idleFlying: 0
+    takeOffVelocity: 8
+  anims:
+    idle:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    move:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    airIdle:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    airMove:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    jump:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    fall:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    hurt:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    death:
+      mode: 0
+      stateName: 
+      fade: 0.05
+      frames: []
+      fps: 10
+      loop: 1
+    speedParam: 
+    groundedParam: 
+    airborneParam: 
+  attacks: []

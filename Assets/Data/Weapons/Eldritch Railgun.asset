@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b687869d304814823b2c29e0b858b4c4, type: 3}
+  m_Name: Eldritch Railgun
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Eldritch Railgun
+  slot: 1
+  fxColor: {r: 1, g: 0.3, b: 0.6, a: 0.5}
+  holdThreshold: 0.18
+  comboResetTime: 0.4
+  groundCombo:
+  - attackName: Beam
+    kind: 1
+    aimed: 1
+    damage: 10
+    windup: 0.12
+    active: 0.02
+    recovery: 0.6
+    chainTime: 0.3
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 1
+    lunge: 0
+    recoil: 8
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 2.5, y: 0.25}
+    projectileColor: {r: 1, g: 0.4, b: 0.7, a: 1}
+    projectileSpeed: 90
+    projectileLife: 0.5
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 99
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  airCombo:
+  - attackName: Beam
+    kind: 1
+    aimed: 1
+    damage: 10
+    windup: 0.12
+    active: 0.02
+    recovery: 0.6
+    chainTime: 0.3
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 1
+    lunge: 0
+    recoil: 8
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 2.5, y: 0.25}
+    projectileColor: {r: 1, g: 0.4, b: 0.7, a: 1}
+    projectileSpeed: 90
+    projectileLife: 0.5
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 99
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasGroundHold: 1
+  groundHold:
+    attackName: Overcharged Beam
+    kind: 1
+    aimed: 1
+    damage: 10
+    windup: 0.1
+    active: 0.02
+    recovery: 0.7
+    chainTime: 0.35
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 3
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.03
+    shake: 1.5
+    lunge: 0
+    recoil: 10
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 3.5, y: 0.5}
+    projectileColor: {r: 1, g: 0.7, b: 0.9, a: 1}
+    projectileSpeed: 100
+    projectileLife: 0.55
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 99
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.9
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 3
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasAirHold: 0
+  airHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  icon: {fileID: 0}
+  description: A single shot... Everything in the line dies.
+  tier: 5
+  recipe:
+  - item: {fileID: 11400000, guid: 2f3a82a42f4b64b73821d43293fe6eb7, type: 2}
+    amount: 8
+  - item: {fileID: 11400000, guid: 2209934d2a83549f2889e6769a3b54cd, type: 2}
+    amount: 14
+  - item: {fileID: 11400000, guid: 0c413d7e7acf048f8ae3b3cb07ebf52c, type: 2}
+    amount: 10
+  - item: {fileID: 11400000, guid: 206d394b1b6584ac4b886189df466f3d, type: 2}
+    amount: 8

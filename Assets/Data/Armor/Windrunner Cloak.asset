@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8667c836a39334148be0e19a14154332, type: 3}
+  m_Name: Windrunner Cloak
+  m_EditorClassIdentifier: Assembly-CSharp::ArmorData
+  armorName: Windrunner Cloak
+  icon: {fileID: 0}
+  description: Fast and airy. Grants an extra dash.
+  tier: 3
+  bonusHealth: 2
+  damageReduction: 0.05
+  moveSpeedMult: 1.08
+  extraDashes: 1
+  recipe:
+  - item: {fileID: 11400000, guid: d199f8dc78fd74aef9d578e462926c6d, type: 2}
+    amount: 12
+  - item: {fileID: 11400000, guid: 82fb1cf04d0e041bda11a0a014bd34ee, type: 2}
+    amount: 8
+  - item: {fileID: 11400000, guid: 0c413d7e7acf048f8ae3b3cb07ebf52c, type: 2}
+    amount: 3

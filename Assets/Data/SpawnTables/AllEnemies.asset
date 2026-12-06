@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8be173a647c8a47228e155bc7ef028d2, type: 3}
+  m_Name: AllEnemies
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnTable
+  entries:
+  - label: Slime
+    prefab: {fileID: 7408620291193694898, guid: effeac9d17e9b4e3bb64e1e710d80011, type: 3}
+    placement: 0
+    weight: 3
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 1
+  - label: Enemy
+    prefab: {fileID: 8451378298744721533, guid: db811b0961aee4ff399ee93f93263dac, type: 3}
+    placement: 0
+    weight: 1.5
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Enemy
+    prefab: {fileID: 7403373779943503154, guid: 7ed359b25622145d29c45a6b51a53bc4, type: 3}
+    placement: 0
+    weight: 3
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 1
+  - label: Skeleton Archer
+    prefab: {fileID: 8956713897974960656, guid: b8dbacb546a8f487499c455563de0998, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Enemy
+    prefab: {fileID: 8902217955510002944, guid: 5607f38ab8af145d79964d50805299c4, type: 3}
+    placement: 0
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 3
+  - label: Enemy
+    prefab: {fileID: 6094537039017810628, guid: 21977ba5e6dee4965a011d257e61afee, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 1
+  - label: Armored Beetle
+    prefab: {fileID: 4441960203844641480, guid: 0d69bde9fee984c178a70d936043e34b, type: 3}
+    placement: 0
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 3
+  - label: Spitter Toad
+    prefab: {fileID: 5177529712783395193, guid: 4efd58f0e2ecc4a2ca56b817462ad830, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Stone Golem
+    prefab: {fileID: 1864215597832492388, guid: 2abd1191310454bf9a206797ae689043, type: 3}
+    placement: 0
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 4
+  - label: Fang Hound
+    prefab: {fileID: 1689597665285929156, guid: 5b35d3b6626654d69ab3e712a22309c4, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Bomber Grub
+    prefab: {fileID: 8026138124254092210, guid: 9926f05ca2d88400bbd8bc376167da00, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Enemy
+    prefab: {fileID: 1652724144600835263, guid: 2a279707575604a9f8c1524fd94e5461, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 3
+  - label: Cave Spider
+    prefab: {fileID: 8504390319088958088, guid: 71323500220e94a619253ef9d91cd412, type: 3}
+    placement: 0
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Bat
+    prefab: {fileID: 1085344268701434469, guid: 08edae56a5f674faba96b20aef3dad04, type: 3}
+    placement: 1
+    weight: 3
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 1
+  - label: Dire Bat
+    prefab: {fileID: 4424150118784100707, guid: 61a2a8d0a0a274df6b28957191069ce6, type: 3}
+    placement: 1
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 3
+  - label: Floating Eye
+    prefab: {fileID: 6118046228101498451, guid: b7c8f7e9ee0d34bb7bf89954bb4b7a5e, type: 3}
+    placement: 1
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 3
+  - label: Enemy
+    prefab: {fileID: 8394490222692629180, guid: 9a3d4718b00f44d549706d34981ae08a, type: 3}
+    placement: 1
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 2
+  - label: Void Drone
+    prefab: {fileID: 2955024368658002740, guid: dd6c687667ed54b99bd21acd9a7ed26f, type: 3}
+    placement: 1
+    weight: 2
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 4
+  - label: Enemy
+    prefab: {fileID: 4085797324474583735, guid: 99b5b536f04ff4bc0842fab6e9c5bc56, type: 3}
+    placement: 1
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 4
+  - label: Wyvern Hatchling
+    prefab: {fileID: 8922746612880861292, guid: 61797230c6a1d452d874db08b8f53858, type: 3}
+    placement: 0
+    weight: 1
+    maxPerZone: 0
+    prewarm: 2
+    minSection: 5

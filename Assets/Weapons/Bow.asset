@@ -38,6 +38,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.7
     fallMult: 0.4
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.9, y: 0.15}
     projectileColor: {r: 1, g: 0.9, b: 0.5, a: 1}
@@ -76,6 +77,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.7
     fallMult: 0.4
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.9, y: 0.15}
     projectileColor: {r: 1, g: 0.9, b: 0.5, a: 1}
@@ -115,6 +117,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.4
     fallMult: 0.2
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 1.2, y: 0.2}
     projectileColor: {r: 1, g: 0.8, b: 0.3, a: 1}
@@ -153,7 +156,8 @@ MonoBehaviour:
     recoil: 3
     pogo: 0
     moveMult: 0.4
-    fallMult: 0.2
+    fallMult: 0.4
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 1.2, y: 0.2}
     projectileColor: {r: 1, g: 0.8, b: 0.3, a: 1}

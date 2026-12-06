@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IHittable
 {
     public InputActionReference moveInputRef;
     public InputActionReference jumpInputRef;
@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     public Rigidbody2D rb;
     public Transform visual;
     public Transform feetPoint;
+    public SpriteRenderer sprite;
     public Vector2 gndCheckSize = new(0.7f, 0.1f);
     public LayerMask gndLayer;
     public LayerMask gapLayer;
@@ -37,7 +38,16 @@ public class PlayerController : MonoBehaviour
     public float dashCooldown = 0.35f;
     public float dashEndSpeed = 0.35f;
     public float dashBufferTime = 0.1f;
-    public int dashCharges = 1;
+    public int dashCharges = 2;
+    public bool dashInvulnerable;
+
+    [Header("Health")]
+    public float baseMaxHealth = 10f;
+    public float invulnTime = 0.9f;
+    public float hurtDrag = 18f;
+    public float health;
+    public float maxHealth;
+    public bool dead;
 
     public bool grounded;
     public bool inGap;
@@ -46,8 +56,12 @@ public class PlayerController : MonoBehaviour
     public float facing = 1f;
     public float moveMult = 1f;
     public float fallMult = 1f;
+    public float jumpMult = 1f;
     public float forcedFallSpeed;
     public float preStepVelocityY;
+
+    public System.Action<float, float> HealthChanged;
+    public System.Action Died;
 
     float moveInput;
     bool jumpHeld;
@@ -60,11 +74,65 @@ public class PlayerController : MonoBehaviour
     int dashesLeft;
     Vector2 dashDir;
 
+    float hurtTimer;
+    float invulnTimer;
+    float damageReduction;
+    float armorMoveMult = 1f;
+    int armorDashBonus;
+
+    public int MaxDashes
+    {
+        get
+        {
+            return dashCharges + armorDashBonus;
+        }
+    }
+
+    public int DashesLeft
+    {
+        get
+        {
+            return dashesLeft;
+        }
+    }
+
     public bool CoyoteActive
     {
         get
         {
             return coyoteTimer > 0f;
+        }
+    }
+
+    void Awake()
+    {
+        maxHealth = baseMaxHealth;
+        health = maxHealth;
+        dashesLeft = dashCharges;
+
+        if (sprite == null && visual != null)
+        {
+            sprite = visual.GetComponentInChildren<SpriteRenderer>();
+        }
+    }
+
+    void Start()
+    {
+        if (PlayerInventory.Instance != null)
+        {
+            PlayerInventory.Instance.Changed += RefreshArmor;
+        }
+
+        RefreshArmor();
+        health = maxHealth;
+        HealthChanged?.Invoke(health, maxHealth);
+    }
+
+    void OnDestroy()
+    {
+        if (PlayerInventory.Instance != null)
+        {
+            PlayerInventory.Instance.Changed -= RefreshArmor;
         }
     }
 
@@ -81,6 +149,92 @@ public class PlayerController : MonoBehaviour
         jumpInputRef.action.Disable();
         dashInputRef.action.Disable();
     }
+
+    public void RefreshArmor()
+    {
+        ArmorData a = PlayerInventory.Instance != null ? PlayerInventory.Instance.armor : null;
+        float newMax = baseMaxHealth + (a != null ? a.bonusHealth : 0f);
+
+        if (!Mathf.Approximately(newMax, maxHealth))
+        {
+            health = Mathf.Clamp(health + (newMax - maxHealth), 1f, newMax);
+            maxHealth = newMax;
+        }
+
+        damageReduction = a != null ? a.damageReduction : 0f;
+        armorMoveMult = a != null ? a.moveSpeedMult : 1f;
+        armorDashBonus = a != null ? a.extraDashes : 0;
+        HealthChanged?.Invoke(health, maxHealth);
+    }
+
+    // ---------- Health ----------
+
+    public void HitByEnemy(EnemyHit hit)
+    {
+        if (dead || invulnTimer > 0f || (dashing && dashInvulnerable))
+        {
+            return;
+        }
+
+        float dmg = Mathf.Max(0f, hit.damage * (1f - damageReduction));
+        health = Mathf.Max(0f, health - dmg);
+        invulnTimer = invulnTime;
+        hurtTimer = Mathf.Clamp(hit.stun, 0.12f, 0.5f);
+
+        if (dashing)
+        {
+            dashing = false;
+            dashCooldownTimer = dashCooldown;
+        }
+
+        if (combat != null)
+        {
+            combat.CancelAction();
+        }
+
+        // knockback is applied here AND protected from the movement code for hurtTimer seconds
+        isJumping = false;
+        rb.linearVelocity = hit.knockback;
+
+        HealthChanged?.Invoke(health, maxHealth);
+
+        if (health <= 0f)
+        {
+            Die();
+        }
+    }
+
+    public void Heal(float amount)
+    {
+        if (dead)
+        {
+            return;
+        }
+
+        health = Mathf.Min(maxHealth, health + amount);
+        HealthChanged?.Invoke(health, maxHealth);
+    }
+
+    public void Kill()
+    {
+        if (dead)
+        {
+            return;
+        }
+
+        health = 0f;
+        HealthChanged?.Invoke(health, maxHealth);
+        Die();
+    }
+
+    void Die()
+    {
+        dead = true;
+        dashing = false;
+        Died?.Invoke();
+    }
+
+    // ---------- Update ----------
 
     void Update()
     {
@@ -105,7 +259,7 @@ public class PlayerController : MonoBehaviour
             dashBufferTimer -= Time.unscaledDeltaTime;
         }
 
-        if (!lockFacing && !dashing)
+        if (!lockFacing && !dashing && hurtTimer <= 0f)
         {
             if (moveInput > 0.01f)
             {
@@ -120,43 +274,53 @@ public class PlayerController : MonoBehaviour
         Vector3 scale = visual.localScale;
         scale.x = Mathf.Abs(scale.x) * facing;
         visual.localScale = scale;
+
+        if (invulnTimer > 0f)
+        {
+            invulnTimer -= Time.deltaTime;
+        }
+
+        if (sprite != null)
+        {
+            sprite.enabled = invulnTimer <= 0f || dead || ((int)(Time.time * 20f) % 2 == 0);
+        }
     }
 
     void FixedUpdate()
     {
         Vector2 vel = rb.linearVelocity;
+        float dt = Time.fixedDeltaTime;
 
         inGap = Physics2D.OverlapPoint(rb.position, gapLayer) != null;
 
-        grounded = vel.y <= 0.01f &&
-            Physics2D.OverlapBox(
-                feetPoint.position,
-                gndCheckSize,
-                0f,
-                gndLayer
-            ) != null;
+        grounded = vel.y <= 0.01f && Physics2D.OverlapBox(feetPoint.position, gndCheckSize, 0f, gndLayer) != null;
+
+        if (hurtTimer > 0f)
+        {
+            hurtTimer -= dt;
+        }
 
         if (grounded)
         {
             coyoteTimer = coyoteTime;
             isJumping = false;
-            dashesLeft = dashCharges;
+            dashesLeft = MaxDashes;
         }
         else
         {
-            coyoteTimer -= Time.fixedDeltaTime;
+            coyoteTimer -= dt;
         }
 
-        dashCooldownTimer -= Time.fixedDeltaTime;
+        dashCooldownTimer -= dt;
 
-        if (!dashing && dashBufferTimer > 0f && dashesLeft > 0 && dashCooldownTimer <= 0f)
+        if (!dashing && hurtTimer <= 0f && dashBufferTimer > 0f && dashesLeft > 0 && dashCooldownTimer <= 0f)
         {
             StartDash();
         }
 
         if (dashing)
         {
-            dashTimer -= Time.fixedDeltaTime;
+            dashTimer -= dt;
             rb.gravityScale = 0f;
             vel = dashDir * dashSpeed;
 
@@ -172,30 +336,34 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float targetSpeed = moveInput * runSpeed * moveMult;
-        float accel;
-
-        if (Mathf.Abs(moveInput) > 0.01f)
+        if (hurtTimer > 0f)
         {
-            accel = grounded ? gndAcceleration : airAcceleration;
+            // knockback phase: no steering, only drag
+            vel.x = Mathf.MoveTowards(vel.x, 0f, hurtDrag * dt);
         }
         else
         {
-            accel = grounded ? gndDeceleration : airDeceleration;
-        }
+            float targetSpeed = moveInput * runSpeed * moveMult * armorMoveMult;
+            float accel;
 
-        vel.x = Mathf.MoveTowards(
-            vel.x,
-            targetSpeed,
-            accel * Time.fixedDeltaTime
-        );
+            if (Mathf.Abs(moveInput) > 0.01f)
+            {
+                accel = grounded ? gndAcceleration : airAcceleration;
+            }
+            else
+            {
+                accel = grounded ? gndDeceleration : airDeceleration;
+            }
 
-        if (jumpBufferTimer > 0f && coyoteTimer > 0f)
-        {
-            vel.y = jumpVelocity;
-            isJumping = true;
-            jumpBufferTimer = 0f;
-            coyoteTimer = 0f;
+            vel.x = Mathf.MoveTowards(vel.x, targetSpeed, accel * dt);
+
+            if (jumpBufferTimer > 0f && coyoteTimer > 0f)
+            {
+                vel.y = jumpVelocity * jumpMult;
+                isJumping = true;
+                jumpBufferTimer = 0f;
+                coyoteTimer = 0f;
+            }
         }
 
         if (forcedFallSpeed > 0f)
@@ -203,15 +371,10 @@ public class PlayerController : MonoBehaviour
             rb.gravityScale = 0f;
             vel.y = -forcedFallSpeed;
         }
-        else if (inGap)
+        else if (inGap && hurtTimer <= 0f)
         {
             rb.gravityScale = 0f;
-
-            vel.y = Mathf.MoveTowards(
-                vel.y,
-                -gapFallSpeed * fallMult,
-                gapFallAcceleration * Time.fixedDeltaTime
-            );
+            vel.y = Mathf.MoveTowards(vel.y, -gapFallSpeed * fallMult, gapFallAcceleration * dt);
         }
         else
         {
@@ -270,7 +433,7 @@ public class PlayerController : MonoBehaviour
 
         isJumping = false;
         coyoteTimer = 0f;
-        dashesLeft = dashCharges;
+        dashesLeft = MaxDashes;
     }
 
     public void SetVelocity(Vector2 vel)

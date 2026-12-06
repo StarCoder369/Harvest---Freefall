@@ -39,6 +39,7 @@ public class AttackData
     public float pogo;
     public float moveMult = 0.5f;
     public float fallMult = 0.3f;
+    public float jumpMult = 0.4f;
 
     public GameObject projectilePrefab;
     public Vector2 projectileSize = new(0.5f, 0.2f);
@@ -77,4 +78,10 @@ public class WeaponData : ScriptableObject
 
     public bool hasAirHold;
     public AttackData airHold = new();
+
+    [Header("Shop")]
+    public Sprite icon;
+    [TextArea] public string description;
+    public int tier = 1;
+    public ItemCost[] recipe; // leave empty = not sold in the shop
 }

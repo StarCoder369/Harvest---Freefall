@@ -1,0 +1,261 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b687869d304814823b2c29e0b858b4c4, type: 3}
+  m_Name: Bone Dagger
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Bone Dagger
+  slot: 0
+  fxColor: {r: 1, g: 1, b: 1, a: 0.5}
+  holdThreshold: 0.18
+  comboResetTime: 0.35
+  groundCombo:
+  - attackName: Stab
+    kind: 0
+    aimed: 0
+    damage: 1.6
+    windup: 0.02
+    active: 0.07
+    recovery: 0.1
+    chainTime: 0.08
+    hitSize: {x: 1.1, y: 0.8}
+    hitOffset: 0.9
+    knockback: 3
+    knockUp: 1
+    stun: 0.15
+    hitstop: 0.03
+    shake: 0.2
+    lunge: 2
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  - attackName: Stab 2
+    kind: 0
+    aimed: 0
+    damage: 1.6
+    windup: 0.02
+    active: 0.07
+    recovery: 0.1
+    chainTime: 0.08
+    hitSize: {x: 1.1, y: 0.8}
+    hitOffset: 0.9
+    knockback: 3
+    knockUp: 1
+    stun: 0.15
+    hitstop: 0.03
+    shake: 0.2
+    lunge: 2
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  - attackName: Slash
+    kind: 0
+    aimed: 0
+    damage: 2.6
+    windup: 0.04
+    active: 0.09
+    recovery: 0.2
+    chainTime: 0.12
+    hitSize: {x: 1.6, y: 1.1}
+    hitOffset: 1
+    knockback: 6
+    knockUp: 1
+    stun: 0.25
+    hitstop: 0.05
+    shake: 0.3
+    lunge: 3
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  airCombo:
+  - attackName: Air Stab
+    kind: 0
+    aimed: 0
+    damage: 1.5
+    windup: 0.02
+    active: 0.07
+    recovery: 0.12
+    chainTime: 0.1
+    hitSize: {x: 1.2, y: 0.9}
+    hitOffset: 0.9
+    knockback: 3
+    knockUp: 1
+    stun: 0.15
+    hitstop: 0.03
+    shake: 0.2
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasGroundHold: 0
+  groundHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  hasAirHold: 0
+  airHold:
+    attackName: Attack
+    kind: 0
+    aimed: 0
+    damage: 1
+    windup: 0.04
+    active: 0.08
+    recovery: 0.15
+    chainTime: 0.15
+    hitSize: {x: 1.2, y: 1}
+    hitOffset: 1
+    knockback: 5
+    knockUp: 1
+    stun: 0.2
+    hitstop: 0.04
+    shake: 0.3
+    lunge: 0
+    recoil: 0
+    pogo: 0
+    moveMult: 0.5
+    fallMult: 0.3
+    jumpMult: 0.4
+    projectilePrefab: {fileID: 0}
+    projectileSize: {x: 0.5, y: 0.2}
+    projectileColor: {r: 1, g: 1, b: 1, a: 1}
+    projectileSpeed: 30
+    projectileLife: 0.8
+    projectileCount: 1
+    spread: 0
+    jitter: 0
+    pierce: 0
+    bounces: 0
+    muzzleDistance: 0.8
+    chargeTime: 0.6
+    slowScale: 1
+    slowMaxTime: 1
+    chargeDamageMult: 1
+    chargeRangeMult: 1
+    chargeKnockMult: 1
+  icon: {fileID: 0}
+  description: Fast, light stabs. A decent start.
+  tier: 1
+  recipe:
+  - item: {fileID: 11400000, guid: 937d730ff24d845a7b717a261b28cb01, type: 2}
+    amount: 8
+  - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
+    amount: 4

@@ -16,7 +16,7 @@ MonoBehaviour:
   slot: 0
   fxColor: {r: 1, g: 0.85, b: 0.6, a: 0.45}
   holdThreshold: 0.18
-  comboResetTime: 0.45
+  comboResetTime: 0.35
   groundCombo:
   - attackName: Punch
     kind: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
     damage: 1
     windup: 0.03
     active: 0.07
-    recovery: 0.12
+    recovery: 0.121
     chainTime: 0.12
     hitSize: {x: 1.1, y: 0.9}
     hitOffset: 0.9
@@ -95,18 +95,18 @@ MonoBehaviour:
   - attackName: Kick
     kind: 0
     aimed: 0
-    damage: 2.5
-    windup: 0.08
-    active: 0.09
-    recovery: 0.22
-    chainTime: 0.31
-    hitSize: {x: 1.6, y: 1.1}
+    damage: 3
+    windup: 0.12
+    active: 0.15
+    recovery: 0.75
+    chainTime: 0.55
+    hitSize: {x: 1.8, y: 1.25}
     hitOffset: 1
-    knockback: 14
-    knockUp: 3
+    knockback: 16
+    knockUp: 4
     stun: 0.35
-    hitstop: 0.09
-    shake: 0.6
+    hitstop: 0.12
+    shake: 1
     lunge: 8
     recoil: 0
     pogo: 0
@@ -145,11 +145,11 @@ MonoBehaviour:
     stun: 0.2
     hitstop: 0.04
     shake: 0.25
-    lunge: 3
+    lunge: 1
     recoil: 0
     pogo: 0
     moveMult: 0.5
-    fallMult: 0.15
+    fallMult: 0.1
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -173,8 +173,8 @@ MonoBehaviour:
     damage: 2
     windup: 0.07
     active: 0.1
-    recovery: 0.2
-    chainTime: 0.3
+    recovery: 0.75
+    chainTime: 0.5
     hitSize: {x: 1.5, y: 1.1}
     hitOffset: 1
     knockback: 11
@@ -182,11 +182,11 @@ MonoBehaviour:
     stun: 0.3
     hitstop: 0.08
     shake: 0.5
-    lunge: 5
+    lunge: 1
     recoil: 0
     pogo: 12
     moveMult: 0.5
-    fallMult: 0.1
+    fallMult: 0.15
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
