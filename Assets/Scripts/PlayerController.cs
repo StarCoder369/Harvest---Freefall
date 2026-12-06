@@ -7,6 +7,9 @@ public class PlayerController : MonoBehaviour, IHittable
     public InputActionReference jumpInputRef;
     public InputActionReference dashInputRef;
 
+    [Header("Sounds")]
+    public AudioSource jumpSound;
+
     public PlayerCombat combat;
     public Rigidbody2D rb;
     public Transform visual;
@@ -361,6 +364,12 @@ public class PlayerController : MonoBehaviour, IHittable
             {
                 vel.y = jumpVelocity * jumpMult;
                 isJumping = true;
+
+                if (jumpSound != null)
+                {
+                    jumpSound.Play();
+                }
+
                 jumpBufferTimer = 0f;
                 coyoteTimer = 0f;
             }
