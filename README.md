@@ -4,7 +4,7 @@
 ### Game still in progress
 
 ## Demo
-You can find the demo link here:
+You can find the demo link here: https://starcoder.itch.io/freefall
 
 ## Overview
 Freefall is a 2d action game. The premise of the game is that the player is escaping from a spike wall coming down. They must keep going deeper into the pit, where they face more dangers.
