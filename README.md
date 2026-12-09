@@ -3,6 +3,11 @@
 ### README still in progress
 ### Game still in progress
 
+Screenshot of how the game currently looks:
+
+<img width="943" height="526" alt="Screenshot 2026-12-08 at 7 23 00 PM" src="https://github.com/user-attachments/assets/ad6e0b38-65fc-4aca-b5f3-bc78daf9e260" />
+
+
 ## Demo
 You can find the demo link here: https://starcoder.itch.io/freefall
 
