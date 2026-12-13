@@ -22,7 +22,16 @@ MonoBehaviour:
   isBoss: 0
   phaseTwo: {fileID: 0}
   phaseTwoThreshold: 0.5
-  drops: []
+  drops:
+  - item: {fileID: 11400000, guid: 937d730ff24d845a7b717a261b28cb01, type: 2}
+    amount: {x: 0, y: 2}
+    chance: 0.544
+  - item: {fileID: 11400000, guid: 96a86c2421bbc4bfa87e4d75377f473e, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.03
+  - item: {fileID: 11400000, guid: 5684333049d5e451892d6fa734c2842e, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.054
   mode: 0
   stationary: 0
   artFacesRight: 1
@@ -152,4 +161,73 @@ MonoBehaviour:
     speedParam: 
     groundedParam: 
     airborneParam: 
-  attacks: []
+  attacks:
+  - attackName: Bonk
+    kind: 0
+    weight: 1
+    minRange: 0
+    maxRange: 1.5
+    cooldown: 1
+    needsSight: 1
+    groundOnly: 1
+    airOnly: 0
+    chainOnly: 0
+    chainTo: 0
+    chainChance: 0
+    windup: 0.5
+    active: 0.1
+    recovery: 0.3
+    superArmor: 0
+    faceTarget: 1
+    trackWindup: 1
+    damage: 2
+    hitOffset: {x: 1, y: 0}
+    hitSize: {x: 1, y: 2}
+    knockback: {x: 1, y: -0.1}
+    stun: 0.2
+    hitstop: 0.02
+    shake: 0.4
+    dashSpeed: 0
+    dashLaunchUp: 0
+    dashAimed: 0
+    stopOnHit: 1
+    projectilePrefab: {fileID: 0}
+    projectileCount: 0
+    spread: 0
+    aimAtTarget: 0
+    aimAngle: 0
+    leadTarget: 0
+    muzzleOffset: {x: 0, y: 0}
+    projectileSpeed: 0
+    projectileLife: 0
+    projectileGravity: 0
+    projectileBounces: 0
+    projectileSize: {x: 0, y: 0}
+    projectileColor: {r: 0, g: 0, b: 0, a: 0}
+    shots: 0
+    shotInterval: 0
+    explosionRadius: 0
+    suicide: 0
+    summonPrefab: {fileID: 0}
+    summonCount: 0
+    windupAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    activeAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    recoveryAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0

@@ -4380,7 +4380,11 @@ MonoBehaviour:
   unarmed: {fileID: 11400000, guid: e15f6f85335e5486790a11341c8897c8, type: 2}
   startingWeapons:
   - {fileID: 11400000, guid: e15f6f85335e5486790a11341c8897c8, type: 2}
-  startingLoadout: []
+  - {fileID: 11400000, guid: 7aabe4e1a9d1a4caa8a5494be246fb79, type: 2}
+  - {fileID: 11400000, guid: 7244b2f12e8024bb499315ba8979e958, type: 2}
+  startingLoadout:
+  - {fileID: 11400000, guid: 7aabe4e1a9d1a4caa8a5494be246fb79, type: 2}
+  - {fileID: 11400000, guid: 7244b2f12e8024bb499315ba8979e958, type: 2}
   startingConsumable: {fileID: 0}
   startingConsumableCount: 0
   slots:
