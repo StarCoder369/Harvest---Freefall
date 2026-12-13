@@ -180,7 +180,7 @@ MonoBehaviour:
   - Have fun!
   tutorialText: {fileID: 306056679}
   fadeDuration: 0.1
-  typingSpeed: 0.1
+  typingSpeed: 0.03
   sceneToLoad: Game
 --- !u!1 &306056677
 GameObject:

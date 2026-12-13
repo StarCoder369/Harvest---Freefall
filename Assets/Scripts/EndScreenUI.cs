@@ -12,6 +12,7 @@ public class EndScreenUI : MonoBehaviour
     public Button[] restartButtons;
     public Button resumeButton;
     public Button[] quitButtons;
+    public Button[] mainMenuButtons;
 
     void Awake()
     {
@@ -27,6 +28,11 @@ public class EndScreenUI : MonoBehaviour
         foreach (Button b in quitButtons)
         {
             b.onClick.AddListener(() => GameManager.Instance.Quit());
+        }
+
+        foreach (Button b in mainMenuButtons)
+        {
+            b.onClick.AddListener(() => GameManager.Instance.MainMenu());
         }
 
         resumeButton.onClick.AddListener(() => GameManager.Instance.Resume());

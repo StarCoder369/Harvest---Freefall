@@ -12,37 +12,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95f3292547c6943eca1e275b6713270c, type: 3}
   m_Name: BombWisp
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  displayName: Enemy
+  displayName: Bomb Wisp
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
   bodySize: {x: 1, y: 1}
-  maxHealth: 6
+  maxHealth: 1
   knockbackMult: 1
-  stompable: 1
+  stompable: 0
   isBoss: 0
   phaseTwo: {fileID: 0}
   phaseTwoThreshold: 0.5
-  drops: []
-  mode: 0
+  drops:
+  - item: {fileID: 11400000, guid: 206d394b1b6584ac4b886189df466f3d, type: 2}
+    amount: {x: 1, y: 2}
+    chance: 0.562
+  mode: 1
   stationary: 0
   artFacesRight: 1
   interruptible: 1
   hurtDrag: 10
   spawnAttackDelay: 1
   attackGap: 0.2
-  deathLinger: 0
-  gravityOnDeath: 1
+  deathLinger: 0.1
+  gravityOnDeath: 0
   deathGravity: 3
   contactDamage: 0
   contactKnockback: {x: 6, y: 4}
   contactInterval: 0.8
   senses:
-    range: 10
-    loseRange: 14
+    range: 20
+    loseRange: 25
     requireSight: 1
     sightLayer:
       serializedVersion: 2
-      m_Bits: 0
+      m_Bits: 64
     memoryTime: 2
     aggroOnHit: 1
     hitMemory: 4
@@ -52,9 +55,9 @@ MonoBehaviour:
     wanderTime: {x: 1.5, y: 3.5}
     wanderRadius: 5
     leashRadius: 8
-    stopDistance: 1
+    stopDistance: 0
     retreatDistance: 0
-    hoverHeight: 3
+    hoverHeight: 0
     strafeRadius: 0
     strafeSpeed: 1.5
   ground:
@@ -76,15 +79,15 @@ MonoBehaviour:
     hopVelocity: 10
     hopInterval: {x: 0.6, y: 1.2}
   flight:
-    flySpeed: 3
-    chaseSpeed: 5
+    flySpeed: 10
+    chaseSpeed: 15
     acceleration: 12
-    arriveRadius: 1.5
+    arriveRadius: 1
     bobAmount: 0.3
     bobSpeed: 2
-    avoidRadius: 0.4
-    avoidDistance: 1.5
-    avoidForce: 6
+    avoidRadius: 0.05
+    avoidDistance: 1
+    avoidForce: 0.1
   hybrid:
     rule: 0
     flyAboveThreshold: 2
@@ -152,4 +155,73 @@ MonoBehaviour:
     speedParam: 
     groundedParam: 
     airborneParam: 
-  attacks: []
+  attacks:
+  - attackName: Explode
+    kind: 3
+    weight: 1
+    minRange: 0
+    maxRange: 2.5
+    cooldown: 1
+    needsSight: 0
+    groundOnly: 0
+    airOnly: 0
+    chainOnly: 0
+    chainTo: 0
+    chainChance: 0
+    windup: 0.3
+    active: 0.2
+    recovery: 0.2
+    superArmor: 0
+    faceTarget: 0
+    trackWindup: 0
+    damage: 3
+    hitOffset: {x: 0, y: 0}
+    hitSize: {x: 3, y: 3}
+    knockback: {x: 5, y: 5}
+    stun: 0
+    hitstop: 0
+    shake: 3
+    dashSpeed: 0
+    dashLaunchUp: 0
+    dashAimed: 0
+    stopOnHit: 0
+    projectilePrefab: {fileID: 0}
+    projectileCount: 0
+    spread: 0
+    aimAtTarget: 0
+    aimAngle: 0
+    leadTarget: 0
+    muzzleOffset: {x: 0, y: 0}
+    projectileSpeed: 0
+    projectileLife: 0
+    projectileGravity: 0
+    projectileBounces: 0
+    projectileSize: {x: 0, y: 0}
+    projectileColor: {r: 0, g: 0, b: 0, a: 0}
+    shots: 0
+    shotInterval: 0
+    explosionRadius: 4
+    suicide: 1
+    summonPrefab: {fileID: 0}
+    summonCount: 0
+    windupAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    activeAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    recoveryAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0

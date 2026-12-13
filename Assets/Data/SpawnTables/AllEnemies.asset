@@ -20,14 +20,14 @@ MonoBehaviour:
     maxPerZone: 0
     prewarm: 2
     minSection: 1
-  - label: Enemy
+  - label: Gloop Brute
     prefab: {fileID: 8451378298744721533, guid: db811b0961aee4ff399ee93f93263dac, type: 3}
     placement: 0
     weight: 1.5
     maxPerZone: 0
     prewarm: 2
-    minSection: 2
-  - label: Enemy
+    minSection: 1
+  - label: Skeleton
     prefab: {fileID: 7403373779943503154, guid: 7ed359b25622145d29c45a6b51a53bc4, type: 3}
     placement: 0
     weight: 3
@@ -41,14 +41,14 @@ MonoBehaviour:
     maxPerZone: 0
     prewarm: 2
     minSection: 2
-  - label: Enemy
+  - label: Bone Knight
     prefab: {fileID: 8902217955510002944, guid: 5607f38ab8af145d79964d50805299c4, type: 3}
     placement: 0
     weight: 1
     maxPerZone: 0
     prewarm: 2
     minSection: 3
-  - label: Enemy
+  - label: Crawler Beetle
     prefab: {fileID: 6094537039017810628, guid: 21977ba5e6dee4965a011d257e61afee, type: 3}
     placement: 0
     weight: 2
@@ -90,7 +90,7 @@ MonoBehaviour:
     maxPerZone: 0
     prewarm: 2
     minSection: 2
-  - label: Enemy
+  - label: Imp Mage
     prefab: {fileID: 1652724144600835263, guid: 2a279707575604a9f8c1524fd94e5461, type: 3}
     placement: 0
     weight: 2
@@ -125,31 +125,31 @@ MonoBehaviour:
     maxPerZone: 0
     prewarm: 2
     minSection: 3
-  - label: Enemy
+  - label: Bomb Wisp
     prefab: {fileID: 8394490222692629180, guid: 9a3d4718b00f44d549706d34981ae08a, type: 3}
     placement: 1
-    weight: 2
+    weight: 5
     maxPerZone: 0
     prewarm: 2
-    minSection: 2
+    minSection: 1
   - label: Void Drone
     prefab: {fileID: 2955024368658002740, guid: dd6c687667ed54b99bd21acd9a7ed26f, type: 3}
     placement: 1
     weight: 2
     maxPerZone: 0
     prewarm: 2
-    minSection: 4
+    minSection: 3
   - label: Enemy
     prefab: {fileID: 4085797324474583735, guid: 99b5b536f04ff4bc0842fab6e9c5bc56, type: 3}
     placement: 1
     weight: 1
     maxPerZone: 0
     prewarm: 2
-    minSection: 4
+    minSection: 3
   - label: Wyvern Hatchling
     prefab: {fileID: 8922746612880861292, guid: 61797230c6a1d452d874db08b8f53858, type: 3}
     placement: 0
     weight: 1
     maxPerZone: 0
     prewarm: 2
-    minSection: 5
+    minSection: 4

@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     public HudUI hud;
     public ShopUI shop;
     public EndScreenUI endScreen;
+    public SceneLoader sceneLoader;
+    public string mainMenuSceneName = "MainMenu";
 
     [Header("Prefabs")]
     public GameObject bossPrefab;
@@ -379,7 +381,7 @@ public class GameManager : MonoBehaviour
         TimeManager.Instance.SetPaused(false);
         TimeManager.Instance.ClearSlow();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        sceneLoader.LoadSceneWithName(SceneManager.GetActiveScene().name);
     }
 
     public void Quit()
@@ -389,6 +391,14 @@ public class GameManager : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    public void MainMenu()
+    {
+        TimeManager.Instance.SetPaused(false);
+        TimeManager.Instance.ClearSlow();
+        Time.timeScale = 1f;
+        sceneLoader.LoadSceneWithName(mainMenuSceneName);
     }
 
     void SetPlayerActive(bool on)

@@ -160,11 +160,9 @@ public class EnemyAttack
     public int shots = 1;
     public float shotInterval = 0.2f;
 
-    // NEW: exploding projectiles (radius > 0) and the Explode attack kind
     public float explosionRadius;
     public bool suicide;
 
-    // NEW: Summon kind
     public GameObject summonPrefab;
     public int summonCount = 2;
 
@@ -186,8 +184,8 @@ public class EnemyData : ScriptableObject
 {
     [Header("Identity")]
     public string displayName = "Enemy";
-    public Sprite sprite;                 // drop your art here (overrides the prefab sprite on spawn)
-    public Color tint = Color.white;      // used by the prefab builder
+    public Sprite sprite;
+    public Color tint = Color.white;
     public Vector2 bodySize = new(1f, 1f);
 
     [Header("Stats")]

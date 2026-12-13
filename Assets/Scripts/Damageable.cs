@@ -60,6 +60,13 @@ public class Damageable : MonoBehaviour, IPoolable
         flashTimer = 0f;
         deathTimer = 0f;
 
+        WorldHealthBar healthBar = GetComponentInChildren<WorldHealthBar>(true);
+
+        if (!healthBar.gameObject.activeSelf)
+        {
+            healthBar.gameObject.SetActive(true);
+        }
+
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
