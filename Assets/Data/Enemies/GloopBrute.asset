@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95f3292547c6943eca1e275b6713270c, type: 3}
   m_Name: GloopBrute
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  displayName: Enemy
+  displayName: Gloop Brute
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
   bodySize: {x: 1, y: 1}
@@ -22,7 +22,16 @@ MonoBehaviour:
   isBoss: 0
   phaseTwo: {fileID: 0}
   phaseTwoThreshold: 0.5
-  drops: []
+  drops:
+  - item: {fileID: 11400000, guid: 5684333049d5e451892d6fa734c2842e, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.363
+  - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
+    amount: {x: 1, y: 3}
+    chance: 0.882
+  - item: {fileID: 11400000, guid: e2a3568a2af3642a38b22bb7fcb0e6dd, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.073
   mode: 0
   stationary: 0
   artFacesRight: 1

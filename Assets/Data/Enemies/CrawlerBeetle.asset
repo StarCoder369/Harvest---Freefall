@@ -22,7 +22,13 @@ MonoBehaviour:
   isBoss: 0
   phaseTwo: {fileID: 0}
   phaseTwoThreshold: 0.5
-  drops: []
+  drops:
+  - item: {fileID: 11400000, guid: 5684333049d5e451892d6fa734c2842e, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.254
+  - item: {fileID: 11400000, guid: e2a3568a2af3642a38b22bb7fcb0e6dd, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.254
   mode: 0
   stationary: 0
   artFacesRight: 1
@@ -42,7 +48,7 @@ MonoBehaviour:
     requireSight: 1
     sightLayer:
       serializedVersion: 2
-      m_Bits: 0
+      m_Bits: 64
     memoryTime: 2
     aggroOnHit: 1
     hitMemory: 4
@@ -152,4 +158,73 @@ MonoBehaviour:
     speedParam: 
     groundedParam: 
     airborneParam: 
-  attacks: []
+  attacks:
+  - attackName: Bite
+    kind: 0
+    weight: 1
+    minRange: 0
+    maxRange: 1.5
+    cooldown: 1
+    needsSight: 0
+    groundOnly: 0
+    airOnly: 0
+    chainOnly: 0
+    chainTo: 0
+    chainChance: 0
+    windup: 0.2
+    active: 0.5
+    recovery: 0.2
+    superArmor: 0
+    faceTarget: 0
+    trackWindup: 0
+    damage: 1
+    hitOffset: {x: 1, y: 0}
+    hitSize: {x: 1, y: 1}
+    knockback: {x: 1, y: 0}
+    stun: 0.05
+    hitstop: 0.01
+    shake: 1
+    dashSpeed: 2
+    dashLaunchUp: 0.2
+    dashAimed: 1
+    stopOnHit: 1
+    projectilePrefab: {fileID: 0}
+    projectileCount: 0
+    spread: 0
+    aimAtTarget: 0
+    aimAngle: 0
+    leadTarget: 0
+    muzzleOffset: {x: 0, y: 0}
+    projectileSpeed: 0
+    projectileLife: 0
+    projectileGravity: 0
+    projectileBounces: 0
+    projectileSize: {x: 0, y: 0}
+    projectileColor: {r: 0, g: 0, b: 0, a: 0}
+    shots: 0
+    shotInterval: 0
+    explosionRadius: 0
+    suicide: 0
+    summonPrefab: {fileID: 0}
+    summonCount: 0
+    windupAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    activeAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    recoveryAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0

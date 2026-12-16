@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95f3292547c6943eca1e275b6713270c, type: 3}
   m_Name: Skeleton
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  displayName: Enemy
+  displayName: Skeleton
   sprite: {fileID: 0}
-  tint: {r: 1, g: 1, b: 1, a: 1}
+  tint: {r: 1, g: 0, b: 0, a: 1}
   bodySize: {x: 1, y: 1}
   maxHealth: 6
   knockbackMult: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   drops:
   - item: {fileID: 11400000, guid: 937d730ff24d845a7b717a261b28cb01, type: 2}
     amount: {x: 0, y: 2}
-    chance: 0.544
+    chance: 0.622
   - item: {fileID: 11400000, guid: 96a86c2421bbc4bfa87e4d75377f473e, type: 2}
     amount: {x: 0, y: 1}
     chance: 0.03
@@ -181,8 +181,8 @@ MonoBehaviour:
     faceTarget: 1
     trackWindup: 1
     damage: 2
-    hitOffset: {x: 1, y: 0}
-    hitSize: {x: 1, y: 2}
+    hitOffset: {x: 2, y: 0}
+    hitSize: {x: 2, y: 3}
     knockback: {x: 1, y: -0.1}
     stun: 0.2
     hitstop: 0.02

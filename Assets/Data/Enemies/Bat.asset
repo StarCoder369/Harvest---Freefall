@@ -26,6 +26,9 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: d199f8dc78fd74aef9d578e462926c6d, type: 2}
     amount: {x: 1, y: 2}
     chance: 0.9
+  - item: {fileID: 11400000, guid: 5684333049d5e451892d6fa734c2842e, type: 2}
+    amount: {x: 0, y: 1}
+    chance: 0.079
   mode: 1
   stationary: 0
   artFacesRight: 1

@@ -2888,7 +2888,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   spawnEnemies: 1
-  enemyDensity: 1.25
+  enemyDensity: 1.5
   densityPerSection: 0.15
   safeChunks: 1
   prewarmTables:
@@ -4380,11 +4380,7 @@ MonoBehaviour:
   unarmed: {fileID: 11400000, guid: e15f6f85335e5486790a11341c8897c8, type: 2}
   startingWeapons:
   - {fileID: 11400000, guid: e15f6f85335e5486790a11341c8897c8, type: 2}
-  - {fileID: 11400000, guid: 7aabe4e1a9d1a4caa8a5494be246fb79, type: 2}
-  - {fileID: 11400000, guid: 7244b2f12e8024bb499315ba8979e958, type: 2}
-  startingLoadout:
-  - {fileID: 11400000, guid: 7aabe4e1a9d1a4caa8a5494be246fb79, type: 2}
-  - {fileID: 11400000, guid: 7244b2f12e8024bb499315ba8979e958, type: 2}
+  startingLoadout: []
   startingConsumable: {fileID: 0}
   startingConsumableCount: 0
   slots:
@@ -12862,6 +12858,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1966897952}
   m_CullTransparentMesh: 1
+--- !u!1 &1979122361
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979122362}
+  m_Layer: 0
+  m_Name: MusicManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1979122362
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979122361}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1992351482
 GameObject:
   m_ObjectHideFlags: 0
@@ -14646,3 +14673,4 @@ SceneRoots:
   - {fileID: 2128034707}
   - {fileID: 828111714}
   - {fileID: 385298557}
+  - {fileID: 1979122362}

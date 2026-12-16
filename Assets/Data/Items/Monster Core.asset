@@ -27,8 +27,8 @@ MonoBehaviour:
   knockback: 12
   throwPrefab: {fileID: 2702006388052328811, guid: cab35fc62ecb84e44ad44c7a9e89a8ad, type: 3}
   recipe:
-  - item: {fileID: 11400000, guid: cd39e0564fec54cbf9114fa51681147a, type: 2}
-    amount: 2
+  - item: {fileID: 11400000, guid: 206d394b1b6584ac4b886189df466f3d, type: 2}
+    amount: 1
   - item: {fileID: 11400000, guid: 937d730ff24d845a7b717a261b28cb01, type: 2}
     amount: 2
   craftAmount: 1

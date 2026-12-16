@@ -256,6 +256,6 @@ MonoBehaviour:
   tier: 1
   recipe:
   - item: {fileID: 11400000, guid: 937d730ff24d845a7b717a261b28cb01, type: 2}
-    amount: 8
+    amount: 2
   - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
     amount: 4

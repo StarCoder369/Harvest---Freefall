@@ -28,7 +28,7 @@ MonoBehaviour:
   throwPrefab: {fileID: 0}
   recipe:
   - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
-    amount: 3
+    amount: 2
   - item: {fileID: 11400000, guid: 82fb1cf04d0e041bda11a0a014bd34ee, type: 2}
     amount: 1
   craftAmount: 1
