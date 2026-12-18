@@ -22,11 +22,11 @@ MonoBehaviour:
     kind: 0
     aimed: 0
     damage: 1
-    windup: 0.03
+    windup: 0.01
     active: 0.07
     recovery: 0.12
     chainTime: 0.12
-    hitSize: {x: 1.1, y: 0.9}
+    hitSize: {x: 1.2, y: 0.9}
     hitOffset: 0.9
     knockback: 5
     knockUp: 1.5
@@ -38,6 +38,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -75,6 +76,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -112,6 +114,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.3
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -125,7 +128,7 @@ MonoBehaviour:
     muzzleDistance: 0.8
     chargeTime: 0.6
     slowScale: 1
-    slowMaxTime: 1
+    slowMaxTime: 0.75
     chargeDamageMult: 1
     chargeRangeMult: 1
     chargeKnockMult: 1
@@ -150,6 +153,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.1
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -187,6 +191,7 @@ MonoBehaviour:
     pogo: 12
     moveMult: 0.5
     fallMult: 0.15
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -226,6 +231,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -265,6 +271,7 @@ MonoBehaviour:
     pogo: 0
     moveMult: 0.5
     fallMult: 0.3
+    jumpMult: 0.4
     projectilePrefab: {fileID: 0}
     projectileSize: {x: 0.5, y: 0.2}
     projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -282,3 +289,7 @@ MonoBehaviour:
     chargeDamageMult: 1
     chargeRangeMult: 1
     chargeKnockMult: 1
+  icon: {fileID: 0}
+  description: 
+  tier: 1
+  recipe: []

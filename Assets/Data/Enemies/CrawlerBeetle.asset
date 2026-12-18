@@ -16,7 +16,7 @@ MonoBehaviour:
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
   bodySize: {x: 1, y: 1}
-  maxHealth: 6
+  maxHealth: 5
   knockbackMult: 1
   stompable: 1
   isBoss: 0
@@ -64,8 +64,8 @@ MonoBehaviour:
     strafeRadius: 0
     strafeSpeed: 1.5
   ground:
-    walkSpeed: 2
-    runSpeed: 4
+    walkSpeed: 4
+    runSpeed: 7
     acceleration: 30
     airControl: 0.3
     maxFallSpeed: 25
@@ -164,15 +164,15 @@ MonoBehaviour:
     weight: 1
     minRange: 0
     maxRange: 1.5
-    cooldown: 1
+    cooldown: 0.5
     needsSight: 0
     groundOnly: 0
     airOnly: 0
     chainOnly: 0
     chainTo: 0
     chainChance: 0
-    windup: 0.2
-    active: 0.5
+    windup: 0.05
+    active: 0.2
     recovery: 0.2
     superArmor: 0
     faceTarget: 0

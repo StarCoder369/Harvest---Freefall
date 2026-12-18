@@ -129,7 +129,7 @@ public class HudUI : MonoBehaviour
         {
             float d = Mathf.Max(0f, gm.wall.Distance);
             spikeText.text = "Spikes: " + Mathf.CeilToInt(d) + " m";
-            spikeText.color = d < 12f ? new Color(1f, 0.35f, 0.35f) : Color.white;
+            spikeText.color = d < 12f ? new Color(1f, 0.35f, 0.35f) : Color.black;
         }
         else
         {

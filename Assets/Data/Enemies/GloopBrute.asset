@@ -25,13 +25,13 @@ MonoBehaviour:
   drops:
   - item: {fileID: 11400000, guid: 5684333049d5e451892d6fa734c2842e, type: 2}
     amount: {x: 0, y: 1}
-    chance: 0.363
+    chance: 0.465
   - item: {fileID: 11400000, guid: ef76cfab720c5455dbddaf430fc707c6, type: 2}
     amount: {x: 1, y: 3}
     chance: 0.882
   - item: {fileID: 11400000, guid: e2a3568a2af3642a38b22bb7fcb0e6dd, type: 2}
     amount: {x: 0, y: 1}
-    chance: 0.073
+    chance: 0.141
   mode: 0
   stationary: 0
   artFacesRight: 1
@@ -68,7 +68,7 @@ MonoBehaviour:
     strafeSpeed: 1.5
   ground:
     walkSpeed: 2
-    runSpeed: 4
+    runSpeed: 3
     acceleration: 30
     airControl: 0.3
     maxFallSpeed: 25
@@ -161,4 +161,73 @@ MonoBehaviour:
     speedParam: 
     groundedParam: 
     airborneParam: 
-  attacks: []
+  attacks:
+  - attackName: Smash
+    kind: 0
+    weight: 1
+    minRange: 0
+    maxRange: 2
+    cooldown: 1
+    needsSight: 1
+    groundOnly: 1
+    airOnly: 0
+    chainOnly: 0
+    chainTo: 0
+    chainChance: 0
+    windup: 0.5
+    active: 0.3
+    recovery: 1
+    superArmor: 0
+    faceTarget: 0
+    trackWindup: 0
+    damage: 5
+    hitOffset: {x: 1.5, y: 0.5}
+    hitSize: {x: 1, y: 1}
+    knockback: {x: 5, y: 5}
+    stun: 0.2
+    hitstop: 0.05
+    shake: 3
+    dashSpeed: 0
+    dashLaunchUp: 0
+    dashAimed: 0
+    stopOnHit: 0
+    projectilePrefab: {fileID: 0}
+    projectileCount: 0
+    spread: 0
+    aimAtTarget: 0
+    aimAngle: 0
+    leadTarget: 0
+    muzzleOffset: {x: 0, y: 0}
+    projectileSpeed: 0
+    projectileLife: 0
+    projectileGravity: 0
+    projectileBounces: 0
+    projectileSize: {x: 0, y: 0}
+    projectileColor: {r: 0, g: 0, b: 0, a: 0}
+    shots: 0
+    shotInterval: 0
+    explosionRadius: 0
+    suicide: 0
+    summonPrefab: {fileID: 0}
+    summonCount: 0
+    windupAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    activeAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
+    recoveryAnim:
+      mode: 0
+      stateName: 
+      fade: 0
+      frames: []
+      fps: 0
+      loop: 0
