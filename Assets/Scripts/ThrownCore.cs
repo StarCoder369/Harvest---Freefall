@@ -8,6 +8,8 @@ public class ThrownCore : MonoBehaviour, IPoolable
     public Rigidbody2D rb;
     public LayerMask enemyLayer;
 
+    public GameObject coreExplosion;
+
     ItemData item;
     float fuse;
     float armed;
@@ -66,7 +68,7 @@ public class ThrownCore : MonoBehaviour, IPoolable
         done = true;
 
         Vector2 pos = rb.position;
-        Fx.Explosion(pos, item.radius, new Color(1f, 0.6f, 0.2f));
+        Fx.Explosion(coreExplosion, transform.position, destroyTime: 5f);
 
         Collider2D[] cols = Physics2D.OverlapCircleAll(pos, item.radius, enemyLayer);
         hitSet.Clear();

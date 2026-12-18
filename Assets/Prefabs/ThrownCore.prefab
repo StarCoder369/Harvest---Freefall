@@ -114,6 +114,7 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
+  coreExplosion: {fileID: 9115018858931853594, guid: ea72335ce4ae34631805bc4729a3195a, type: 3}
 --- !u!1 &8211565922222661889
 GameObject:
   m_ObjectHideFlags: 0
